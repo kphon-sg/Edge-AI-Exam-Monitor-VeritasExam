@@ -1,0 +1,77 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shadows}
+\usepackage{fontawesome5}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+
+% Color Board
+\definecolor{iuBlue}{RGB}{28, 61, 122}
+\definecolor{iuLightBlue}{RGB}{0, 150, 214}
+\definecolor{shieldGray}{RGB}{241, 245, 249}
+\definecolor{dangerRed}{RGB}{239, 68, 68}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    shield/.style={
+        draw=iuLightBlue, 
+        line width=1.5pt, 
+        dashed, 
+        rounded corners=20pt,
+        fill=iuLightBlue!3
+    }
+]
+
+    % 1. Lớp bảo vệ ngoài cùng (Outer Border)
+    \draw[shield] (0,0) rectangle (14,8);
+
+    % 2. Nội dung bài thi trung tâm (Exam Content)
+    \node[draw=iuBlue, fill=white, line width=2pt, rounded corners=10pt, 
+          minimum width=6cm, minimum height=3.5cm, drop shadow] (exam) at (7,4) {
+        \begin{tabular}{c}
+            {\color{iuBlue}\fontsize{40}{40}\selectfont \faFileAlt} \\
+            {\bfseries\Large EXAM ENVIRONMENT} \\
+            \scriptsize Restricted Access Area
+        \end{tabular}
+    };
+
+    % 3. Các lớp bảo vệ (Security Sentinel Nodes)
+    
+    % Trên: Fullscreen & Tab Lock
+    \node[draw=iuBlue, fill=white, rounded corners=8pt, above=1.2cm of exam, text width=4cm, align=center] {
+        {\color{iuLightBlue}\faExpandArrowsAlt} \bfseries Fullscreen Mode \\
+        \scriptsize OS-Level Lockdown
+    };
+
+    % Dưới: DevTools & Script Protection
+    \node[draw=iuBlue, fill=white, rounded corners=8pt, below=1.2cm of exam, text width=4cm, align=center] {
+        {\color{iuLightBlue}\faCode} \bfseries Anti-DevTools \\
+        \scriptsize Code Integrity Protection
+    };
+
+    % Trái: Tab-Blur Detection
+    \node[draw=iuBlue, fill=white, rounded corners=8pt, left=1.2cm of exam, text width=3.5cm, align=center] {
+        {\color{iuLightBlue}\faExternalLinkAlt} \bfseries Tab Lock \\
+        \scriptsize Focus Persistence
+    };
+
+    % Phải: Local-Only Processing
+    \node[draw=iuBlue, fill=white, rounded corners=8pt, right=1.2cm of exam, text width=3.5cm, align=center] {
+        {\color{iuLightBlue}\faUserShield} \bfseries Privacy Vault \\
+        \scriptsize Local AI Processing
+    };
+
+    % 4. Các biểu tượng Shield nhỏ trang trí ở 4 góc
+    \node[iuLightBlue, opacity=0.3] at (1,1) {\fontsize{40}{40}\selectfont \faShieldAlt};
+    \node[iuLightBlue, opacity=0.3] at (13,1) {\fontsize{40}{40}\selectfont \faShieldAlt};
+    \node[iuLightBlue, opacity=0.3] at (1,7) {\fontsize{40}{40}\selectfont \faShieldAlt};
+    \node[iuLightBlue, opacity=0.3] at (13,7) {\fontsize{40}{40}\selectfont \faShieldAlt};
+
+    % Title
+    \node[anchor=north, iuBlue, font=\sffamily\bfseries\Huge] at (7, 7.5) {SECURITY SANDBOX};
+
+\end{tikzpicture}
+
+\end{document}

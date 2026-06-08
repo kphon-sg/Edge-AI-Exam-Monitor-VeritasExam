@@ -1,0 +1,30 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{fontawesome5} % Để sử dụng các icon chuyên nghiệp
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+
+% Định nghĩa màu sắc theo brand của bạn
+\definecolor{iuBlue}{RGB}{28, 61, 122}
+\definecolor{iuLightBlue}{RGB}{0, 150, 214}
+
+\begin{document}
+
+\begin{tikzpicture}
+    % 1. Vẽ khung viền đứt đoạn màu xanh dương sáng
+    \draw[iuLightBlue, dashed, line width=1.5pt, rounded corners=15pt] 
+        (0,0) rectangle (12,4);
+
+    % 2. Vẽ Icon Person + Shield (Tâm điểm)
+    % Sử dụng fontawesome5 cho chuyên nghiệp
+    \node[iuLightBlue] at (6, 2.7) {\fontsize{60}{60}\selectfont \faUserShield};
+
+    % 3. Thêm Text "Security vs. Privacy" (Bold)
+    \node[iuBlue, font=\sffamily\bfseries\Huge] at (6, 1.4) {Security vs. Privacy};
+
+    % 4. Thêm Subtext
+    \node[gray!80!black, font=\sffamily\large] at (6, 0.7) {The continuous struggle in modern remote assessments.};
+
+\end{tikzpicture}
+
+\end{document}

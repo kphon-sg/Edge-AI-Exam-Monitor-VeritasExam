@@ -1,0 +1,122 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shadows}
+\usepackage{fontawesome5}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% Color Theme
+\definecolor{iuBlue}{RGB}{28, 61, 122}
+\definecolor{iuLightBlue}{RGB}{0, 150, 214}
+\definecolor{dbTable}{RGB}{255, 255, 255}
+\definecolor{dbHeader}{RGB}{236, 242, 255}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=1.2cm and 2cm,
+    auto,
+    table/.style={
+        rectangle,
+        draw=iuBlue,
+        fill=white,
+        line width=1pt,
+        text width=4cm,
+        inner sep=0pt,
+        rounded corners=5pt,
+        font=\sffamily\small,
+        drop shadow={opacity=0.1}
+    },
+    rel/.style={
+        -{Stealth[scale=1.2]},
+        iuLightBlue,
+        line width=1.5pt
+    }
+]
+
+    % --- 1. USERS TABLE ---
+    \node [table] (users) {
+        \begin{tabular}{l}
+            \rowcolor{iuBlue} \color{white} \bfseries USERS \\
+            \faKey ~ id (PK) \\
+            \faUser ~ username \\
+            \faIdBadge ~ student\_code \\
+            \faEnvelope ~ email \\
+            \faUsersCog ~ role (T/S) \\
+            \faHistory ~ created\_at
+        \end{tabular}
+    };
+
+    % --- 2. COURSES TABLE ---
+    \node [table, right=4cm of users] (courses) {
+        \begin{tabular}{l}
+            \rowcolor{iuBlue} \color{white} \bfseries COURSES \\
+            \faKey ~ id (PK) \\
+            \faCodeBranch ~ course\_code \\
+            \faBook ~ course\_name \\
+            \faUserTie ~ teacher\_id (FK) \\
+            \faCalendarPlus ~ created\_at
+        \end{tabular}
+    };
+
+    % --- 3. QUIZZES TABLE ---
+    \node [table, below=3cm of courses] (quizzes) {
+        \begin{tabular}{l}
+            \rowcolor{iuBlue} \color{white} \bfseries QUIZZES \\
+            \faKey ~ id (PK) \\
+            \faHeading ~ title \\
+            \faClock ~ duration \\
+            \faLink ~ course\_id (FK) \\
+            \faCheckCircle ~ status
+        \end{tabular}
+    };
+
+    % --- 4. SUBMISSIONS TABLE ---
+    \node [table, left=4cm of quizzes] (submissions) {
+        \begin{tabular}{l}
+            \rowcolor{iuBlue} \color{white} \bfseries SUBMISSIONS \\
+            \faKey ~ id (PK) \\
+            \faLink ~ quiz\_id (FK) \\
+            \faUserGraduate ~ student\_id (FK) \\
+            \faChartLine ~ risk\_score \\
+            \faShieldAlt ~ cheating\_status
+        \end{tabular}
+    };
+
+    % --- 5. VIOLATIONS TABLE ---
+    \node [table, below=3cm of submissions] (violations) {
+        \begin{tabular}{l}
+            \rowcolor{iuBlue} \color{white} \bfseries VIOLATIONS \\
+            \faKey ~ id (PK) \\
+            \faLink ~ submission\_id (FK) \\
+            \faExclamationTriangle ~ type \\
+            \faLevelUpAlt ~ severity \\
+            \faHourglassHalf ~ timestamp
+        \end{tabular}
+    };
+
+    % --- RELATIONS ---
+
+    % User to Course (Teacher)
+    \draw [rel] (users.east) -- (courses.west) node[midway, above, font=\tiny\bfseries] {1:N};
+    
+    % Course to Quiz
+    \draw [rel] (courses.south) -- (quizzes.north) node[midway, right, font=\tiny\bfseries] {1:N};
+    
+    % Quiz to Submission
+    \draw [rel] (quizzes.west) -- (submissions.east) node[midway, above, font=\tiny\bfseries] {1:N};
+    
+    % User to Submission (Student)
+    \draw [rel] (users.south) |- (submissions.west) node[near end, above, font=\tiny\bfseries] {1:N};
+    
+    % Submission to Violation
+    \draw [rel] (submissions.south) -- (violations.north) node[midway, right, font=\tiny\bfseries] {1:N};
+
+    % --- TITLE ---
+    \node[anchor=south west, iuBlue, font=\sffamily\bfseries\Huge] at ($(users.north west) + (0,2)$) {RELATIONAL SCHEMA};
+    \node[anchor=north west, gray, font=\sffamily\large] at ($(users.north west) + (0,2)$) {MySQL Persistent Layer Structure};
+
+\end{tikzpicture}
+
+\end{document}

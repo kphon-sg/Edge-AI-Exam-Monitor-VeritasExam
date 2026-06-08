@@ -1,0 +1,64 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shadows}
+\usepackage{fontawesome5}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% Color Theme
+\definecolor{iuBlue}{RGB}{28, 61, 122}
+\definecolor{iuLightBlue}{RGB}{0, 150, 214}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=1cm,
+    font=\sffamily,
+    box/.style={
+        rectangle, 
+        draw=iuBlue, 
+        fill=white, 
+        line width=1.5pt, 
+        rounded corners=15pt, 
+        minimum width=4cm, 
+        minimum height=4cm, 
+        drop shadow={opacity=0.1}
+    }
+]
+
+    % 1. Fulcrum and Beam
+    \draw[fill=gray!20, draw=iuBlue, line width=1.2pt] (6,0) -- (5.6,-0.8) -- (6.4,-0.8) -- cycle;
+    \draw[fill=iuBlue, draw=iuBlue, line width=1pt, rounded corners=2pt, shadow={opacity=0.2}] (1,0.2) rectangle (11,0.4);
+
+    % 2. SECURITY Section
+    \draw[iuBlue, line width=1.2pt] (2.5, 0.2) -- (2.5, -1.2);
+    \node[box] (sec) at (2.5, -3.2) {
+        \begin{tabular}{c}
+            {\color{iuBlue}\fontsize{45}{45}\selectfont \faShieldAlt} \\ [10pt]
+            {\bfseries\huge SECURITY} \\ [5pt]
+            \small Integrity \& Control
+        \end{tabular}
+    };
+
+    % 3. PRIVACY Section
+    \draw[iuBlue, line width=1.2pt] (9.5, 0.2) -- (9.5, -1.2);
+    \node[box] (priv) at (9.5, -3.2) {
+        \begin{tabular}{c}
+            {\color{iuLightBlue}\fontsize{45}{45}\selectfont \faUserLock} \\ [10pt]
+            {\bfseries\huge PRIVACY} \\ [5pt]
+            \small Personal Data Protection
+        \end{tabular}
+    };
+
+    % 4. The Trade-off Arrow (FIXED: Shortened and padded)
+    \draw[<->, {Stealth[scale=1.5]}-{Stealth[scale=1.5]}, iuLightBlue, line width=2.5pt, shorten >=15pt, shorten <=15pt] 
+       (sec.east) -- (priv.west)
+       node[midway, fill=white, draw=iuLightBlue, rounded corners=6pt, inner sep=6pt, font=\bfseries\normalsize, text=iuBlue, drop shadow={opacity=0.05}] {TRADE-OFF};
+
+    % 5. Subtitle
+    \node[anchor=north, gray!80!black, font=\large\itshape] at (6, -5.8) {The Zero-Sum Paradox in Remote Proctored Environments};
+
+\end{tikzpicture}
+
+\end{document}

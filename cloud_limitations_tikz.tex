@@ -1,0 +1,37 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{fontawesome5}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+
+\definecolor{iuBlue}{RGB}{28, 61, 122}
+\definecolor{iuLightBlue}{RGB}{0, 150, 214}
+\definecolor{errorRed}{RGB}{239, 68, 68}
+
+\begin{document}
+
+\begin{tikzpicture}
+    % 1. Khung đứt đoạn
+    \draw[iuLightBlue, dashed, line width=1.5pt, rounded corners=15pt] 
+        (0,0) rectangle (12,4);
+
+    % 2. Icon Cloud với lỗi (Warning)
+    \node[iuLightBlue] (cloud) at (6, 2.8) {\fontsize{50}{50}\selectfont \faCloud};
+    \node[errorRed] at (6.5, 3.2) {\fontsize{25}{25}\selectfont \faExclamationTriangle};
+    
+    % Vẽ các đường video stream gây nghẽn (bottleneck)
+    \foreach \y in {0,1,2,3,4} {
+        \draw[iuBlue!30, ->, line width=1pt] (2, 2.5 + \y*0.1) -- (5.2, 2.8);
+        \draw[iuBlue!30, ->, line width=1pt] (10, 2.5 + \y*0.1) -- (6.8, 2.8);
+    }
+
+    % 3. Text Tiêu đề
+    \node[iuBlue, font=\sffamily\bfseries\Huge] at (6, 1.5) {Cloud Architecture Limitations};
+
+    % 4. Subtext
+    \node[gray!80!black, font=\sffamily\large] at (6, 0.8) {High latency and severe privacy liabilities.};
+
+\end{tikzpicture}
+
+\end{document}

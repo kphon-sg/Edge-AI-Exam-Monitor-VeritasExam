@@ -1,0 +1,1529 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Essential Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3.0cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage[space]{grffile}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs} % Professional tables
+\usepackage{microtype} % Better character spacing
+\usepackage{titlesec}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{mathptmx} % Professional Times New Roman
+\usepackage{indentfirst} % Indent the first paragraph of each section
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc,chains,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref} % Interactive PDF
+
+% --- Graphics Configuration ---
+\DeclareGraphicsRule{.jfif}{jpg}{.jfif}{#1}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg,.jfif}
+
+\definecolor{darkblue}{RGB}{0, 0, 0}
+
+% --- Chapter Styling (Professional & Modern) ---
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{darkblue}}
+  {\filleft\fontsize{80}{80}\selectfont\color{gray!20}\thechapter}
+  {1ex}
+  {\Huge}
+  [\vspace{1ex}\rule{\textwidth}{2pt}]
+
+\titlespacing*{\chapter}{0pt}{10pt}{40pt}
+
+% --- Section & Subsection Styling ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{darkblue}}{\thesection}{1em}{}
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{darkblue}}{\thesubsection}{1em}{}
+
+% --- Table of Contents Styling ---
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{\bfseries\color{darkblue}}
+\renewcommand{\cftsecfont}{\color{black}}
+\renewcommand{\cftchappagefont}{\bfseries}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE,LO]{\textit{\nouppercase{\leftmark}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- Document Configuration ---
+\onehalfspacing % Standard academic spacing
+\urlstyle{same}
+
+% --- Document Start ---
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+    \begin{center}
+        \setstretch{1.2}
+        {\Large VIETNAM NATIONAL UNIVERSITY -- HOCHIMINH CITY\par}
+        {\Large THE INTERNATIONAL UNIVERSITY\par}
+        {\Large SCHOOL OF COMPUTER SCIENCE AND ENGINEERING\par}
+        
+        \vspace{1.5cm}
+        \includegraphics[width=4.5cm]{logo.png} 
+        \vspace{1.5cm}
+
+        {\Large \textbf{EDGE AI–BASED EXAM TAKER BEHAVIOR MONITORING FOR ONLINE EXAMINATIONS AND QUIZZES}\par}
+
+        \vspace{2.5cm}
+        {\Large By\par}
+        {\Large \textbf{Chu Kong Phong}\par}
+        {\Large \textbf{ITITIU21278}\par}
+
+        \vfill
+        \begin{minipage}{0.8\textwidth}
+            \centering
+            {\large A thesis submitted to the School of Computer Science and Engineering in partial fulfillment of the requirements for the degree of Bachelor of Computer Science and Engineering\par}
+        \end{minipage}
+
+        \vspace{2cm}
+        {\large Hochiminh City, Vietnam,\par}
+        {\large 2026\par}
+    \end{center}
+\end{titlepage}
+
+% ============================================================
+% APPROVAL PAGE (Matching Screenshot 2)
+% ============================================================
+\newpage
+\begin{center}
+    \setstretch{1.2}
+    {\Large \textbf{EDGE AI–BASED EXAM TAKER BEHAVIOR MONITORING FOR ONLINE EXAMINATIONS AND QUIZZES}\par}
+    \vspace{1.5cm}
+    {\Large By\par}
+    \vspace{0.5cm}
+    {\Large \textbf{Chu Kong Phong}\par}
+    {\Large \textbf{ITITIU21278}\par}
+    
+    \vspace{2.5cm}
+    \begin{flushleft}
+        {\Large APPROVED BY:\par}
+    \end{flushleft}
+    
+    \vspace{1cm}
+    \begin{flushright}
+        \underline{\hspace{8cm}}\\
+        \textit{Assoc. Prof. Dinh Duc Anh Vu (Advisor)}
+    \end{flushright}
+    
+    \vspace{1cm}
+    \begin{flushright}
+        \underline{\hspace{8cm}}\\
+        \textit{(Reviewer Teacher)}
+    \end{flushright}
+    
+    \vspace{1cm}
+    \begin{flushright}
+        \underline{\hspace{8cm}}\\
+        \textit{Assoc. Prof. Vo Minh Thanh (Dean)}
+    \end{flushright}
+    
+    \vfill
+    {\Large THESIS COMMITTEE\par}
+\end{center}
+
+% ============================================================
+% HONESTY DECLARATION (Matching Screenshot 3)
+% ============================================================
+\newpage
+\begin{center}
+    {\Large \textbf{HONESTY DECLARATION}\par}
+\end{center}
+\vspace{1cm}
+
+My name is Chu Kong Phong, and I declare that this thesis is my own work. All sources used in this thesis have been properly cited, and no part of this work has been copied or submitted for any other academic purpose.
+
+I understand and respect the rules of academic integrity at the International University -- Vietnam National University, Ho Chi Minh City, and take full responsibility for the content of this thesis.
+
+\vspace{3cm}
+\begin{flushright}
+    Date: \underline{\hspace{1cm}}/\underline{\hspace{1cm}}/2026\\
+    \vspace{1.5cm}
+    Student's Signature
+\end{flushright}
+
+% ============================================================
+% ORIGINALITY AND AI DETECTION REPORT
+% ============================================================
+\newpage
+\begin{center}
+    {\Large \textbf{ORIGINALITY AND AI DETECTION REPORT}\par}
+\end{center}
+\vspace{0.5cm}
+
+\noindent
+Name of Student: Chu Kong Phong \hfill Date: \underline{\hspace{1cm}}/\underline{\hspace{1cm}}/2026
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{minh chứng.jfif}
+    \caption{AI Detection Report (GPTZero): This document is classified as Human-written.}
+    \label{fig:ai_detection_gptzero}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{minh chung dao van.jpg}
+    \caption{Plagiarism Check Report (Turnitin): Similarity index is 3\%.}
+    \label{fig:plagiarism_check}
+\end{figure}
+
+\vspace{0.8cm}
+\noindent
+Advisor Signature \hfill Student Signature
+
+\newpage
+\pagenumbering{roman}
+\chapter*{ACKNOWLEDGMENTS}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGMENTS}
+
+I would like to express my sincere gratitude to all individuals and organizations whose guidance, support, and encouragement contributed significantly to the completion of this thesis.
+
+I am deeply thankful to my supervisor, \textbf{Assoc. Prof. Dinh Duc Anh Vu}, for his valuable advice, insightful suggestions, and continuous academic support throughout this project. His guidance helped shape the research direction and encouraged me to approach the project with greater critical thinking and academic responsibility.
+
+I would also like to extend my appreciation to \textbf{Assoc. Prof. Vo Minh Thanh} for his consistent guidance and constructive feedback during the various stages of this research. His support played an important role in improving the technical quality and overall clarity of the study.
+
+I would like to acknowledge the faculty at the School of Computer Science and Engineering at International University for providing the academic foundation that was essential for the implementation and validation of the proposed system.
+
+Finally, I am sincerely grateful to my family and friends for their continuous encouragement, patience, and understanding throughout this academic journey. Their belief in my abilities gave me the motivation to overcome challenges and remain committed to completing this work. This thesis represents not only my individual effort but also the collective support of many people. I am truly thankful to everyone who contributed, directly or indirectly, to the successful completion of this research.
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+
+\newpage
+\chapter*{ABBREVIATIONS AND NOTATIONS}
+\addcontentsline{toc}{chapter}{ABBREVIATIONS AND NOTATIONS}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{ll p{8cm}}
+    \toprule
+    \textbf{No.} & \textbf{Term} & \textbf{Definition} \\ \midrule
+    1 & AI & Artificial Intelligence \\
+    2 & WASM & WebAssembly \\
+    3 & PnP & Perspective-n-Point Problem \\
+    4 & 6DoF & Six Degrees of Freedom \\
+    5 & JWT & JSON Web Token \\
+    6 & API & Application Programming Interface \\
+    7 & SQL & Structured Query Language \\
+    8 & SPA & Single Page Application \\
+    9 & GDPR & General Data Protection Regulation \\
+    10 & SIMD & Single Instruction, Multiple Data \\
+    11 & FPS & Frames Per Second \\
+    12 & EBML & Extensible Binary Meta Language \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+This project is about building \textbf{VeritasExam}, a new kind of remote proctoring system that actually respects student privacy. For a long time, online exams have relied on "big brother" type software that uploads hours of personal video to the cloud, which is slow, expensive, and feels quite invasive. I wanted to see if we could fix this by moving the "intelligence" directly into the student's browser.
+
+Using technologies like WebAssembly and MediaPipe, I built a system that can track head movements and eye gaze in real-time, right on the student's laptop. This means the raw video never has to leave their device. I also developed a "Risk Scoring" system that looks at different behaviors, like switching browser tabs or looking away, and combines them into a score that helps teachers quickly see who might actually be cheating without having to watch every single video.
+
+In my testing, I found that this "Edge-AI" approach is incredibly fast, responding in under 15ms, and it uses almost no internet bandwidth because we're only sending small bits of data to the server, not HD video. VeritasExam shows that it’s possible to keep exams honest and fair while still protecting the dignity and privacy of the students taking them.
+
+\newpage
+\pagenumbering{arabic}
+
+% ============================================================
+% CHAPTER 1: INTRODUCTION
+% ============================================================
+\chapter{INTRODUCTION}
+\section{The Classroom is Changing (Fast)}
+If we look back just a decade, education was still very traditional, mostly desks, chalkboards, and physical classrooms. However, that era is behind us now. While we were already moving toward digital learning, the 2020 pandemic accelerated everything. Suddenly, schools everywhere had to move their exams online overnight. This quick shift created a major problem: how do we maintain trust when no one is in the room to supervise? Without a teacher walking the aisles, it became far too easy for students to open a new tab or ask a friend for help. This isn't just about grades; it’s about the credibility of degrees. If cheating becomes the norm, the value of a diploma starts to disappear.
+
+\section{The Proctoring Problem}
+To address this, "Remote Proctoring" was introduced. The first attempts were quite basic, essentially hiring someone to watch a group of students over a grainy Zoom call. It was a messy approach that didn't scale and cost a significant amount of money. Then came the second wave, which used AI on large servers to "watch" the students. While this was technically smarter, it brought a set of new problems. It was often slow, expensive, and felt invasive. No student likes the idea of their bedroom feed being sent to a remote server to be analyzed by a mysterious algorithm.
+
+\textbf{VeritasExam} is my attempt at a better way forward. I wanted to build something that feels less like "Big Brother" and more like a local "AI Guard" that stays on the user's laptop. By moving the AI's processing directly into the web browser, we can solve several problems at once. The video never leaves the room, the processing happens almost instantly, and the system can handle any number of students without crashing. This thesis explains how I built this platform using tools like MediaPipe and React, and why I believe "Edge-AI" is the most ethical path for digital education.
+
+\newpage
+\section{What We’re Actually Trying to Solve}
+When I looked at the tools schools were using, they felt quite flawed. Most of them hit one of four major roadblocks. First, privacy was often just an afterthought. Many systems record everything and store it on a server, which is invasive and creates legal risks under rules like GDPR. Students shouldn't have to give up their privacy to get a degree. 
+
+Second, there is the "Server Tax." Running AI on giant server farms is incredibly expensive, which is why proctoring fees are so high. Schools should be able to ensure fairness without going bankrupt. Third, cheating is becoming more sophisticated. Basic eye-tracking is easy to trick by finding blind spots or moving just a few inches. We needed something more precise, like 3D depth and iris focus. Finally, proctoring shouldn't just be an "add-on." Most software feels like it was rushed out during a panic, with no easy way for a teacher to link an AI flag directly to what the student was actually doing at that moment.
+
+\newpage
+\section{What This Thesis Covers}
+In this project, I set out to build and evaluate VeritasExam. My goal wasn't just to work with the technology, but to create a system that actually helps real people in high-pressure exam situations. 
+
+One of my main priorities was "AI at the Edge." I wanted to see if I could get complex face tracking to run inside a browser with very low lag—ideally under 30ms. I also focused on providing "evidence" rather than just constant surveillance. Instead of storing a massive video file, the system only saves what is necessary, like a quick snapshot when a potential violation is detected. Everything else is discarded locally to protect privacy. Finally, I built a Teacher's Dashboard that provides a "Risk Score" for each student. This helps educators focus their time on checking the cases that actually look suspicious.
+
+I also wanted to make sure the system works on standard hardware. There’s no need for fancy 3D cameras or expensive gear; any basic laptop should be enough. Another practical problem I addressed was making recorded video actually usable. Often, WebM files are hard to navigate, so I implemented a way to fix the metadata automatically so teachers can skip through the footage easily during reviews.
+
+\newpage
+\section{Assumption and Solution}
+This thesis operates under the assumption that students possess a modern web browser (Chrome/Edge) and a functional webcam. It is also assumed that universities already store student and course data in relational formats, which the proposed system can mirror or integrate with.
+
+\subsection{Proposed Solution: The VeritasExam Ecosystem}
+The proposed solution follows a modular architecture:
+\begin{itemize}
+    \item \textbf{The Core AI Hook:} A React-based hook (`useFaceDetection`) that manages the lifecycle of the AI model. It calculates horizontal (Yaw) and vertical (Pitch) head rotation angles.
+    \item \textbf{Relational Integrity Layer:} A MySQL backend that maps every proctoring log to a specific user, course, and quiz attempt, ensuring that evidence is never orphaned.
+    \item \textbf{The Automated Risk Engine:} A server-side algorithm using deterministic heuristics and fuzzy logic to weigh different types of violations (Tab Switch > Looking Away > Blur). It generates a \textbf{Risk Score} (0--100\%), defined as the cumulative probability of academic dishonesty based on anomaly density over time ($Anomaly\_Density = \frac{Violations}{Elapsed\_Time}$).
+\end{itemize}
+
+\subsection{Defining Behavior Monitoring in Online Exam and Quiz}
+In the context of this research, \textit{Behavior Monitoring} is defined as the automated, continuous, real-time computational analysis of a student's attentional focus (indicated by head and eye gaze vectors), environmental integrity (presence of unauthorized actors or objects), and interface interaction (browser window focus) during an online exam or quiz session. This process is designed to detect and record deviations from prescribed academic integrity protocols without human intervention.
+
+\newpage
+\section{Structure of thesis}
+The remainder of this thesis is organized as follows:
+
+\textbf{Chapter 2: Literature Review} examines the current state of Remote Proctoring, comparing Edge AI vs. Server-side AI, and discussing the mathematical foundations of head-pose estimation.
+
+\textbf{Chapter 3: Implementation} describes the technical stack, the database schema (MySQL), and the step-by-step logic of the AI monitoring engine.
+
+\textbf{Chapter 4: Experiments and Results} presents the performance metrics of the system, including CPU/GPU usage during exam sessions and the accuracy of AI detection in various lightning conditions.
+
+\textbf{Chapter 5: Discussion and Evaluation} analyzes the effectiveness of the Risk Scoring algorithm and compares VeritasExam with existing commercial solutions in terms of cost and user experience.
+
+\textbf{Chapter 6: Conclusion and Future Work} summarizes the findings and outlines potential improvements, such as integrating mobile-phone proctoring as a secondary camera (dual-view).
+
+
+% ============================================================
+% CHAPTER 2: LITERATURE REVIEW / RELATED WORK
+% ============================================================
+\chapter{LITERATURE REVIEW / RELATED WORK}
+
+\section{The Core Problem: Academic Integrity in a Virtual World}
+At its heart, education relies on trust. However, when we move exams to a computer screen, that trust can easily become fragile. There is a psychological concept known as the "Anonymity of the Screen"—it suggests that when students feel like no one is actually watching them, the temptation to stray from the rules increases. My research into this area showed that academic integrity isn't just about catching "bad" students; it's about creating an environment where students feel supervised enough to stay honest, but not so watched that they lose their focus. Finding this balance was a major priority for me when building VeritasExam.
+
+\newpage
+\section{How Proctoring Grew Up: Four Waves of Innovation}
+During my review of current research, I found that remote proctoring has evolved through four distinct phases. Each phase tried to solve the problems of the one before it, but often created new challenges of its own.
+
+\subsection{Wave 1: The Human-on-a-Call Model}
+In the early 2000s, "remote proctoring" was a very manual process. It usually involved hiring a person to sit on a Skype or Zoom call and watch a group of students in real-time. While it was a logical starting point, it simply didn't scale. You can't reasonably hire hundreds of proctors for a single university's final exam period, and the costs were astronomical.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        monitor/.style={rectangle, draw, minimum width=2.5cm, minimum height=1.8cm, fill=gray!20},
+        proctor/.style={circle, draw, fill=gray!20, minimum size=1cm}
+    ]
+        % Proctor
+        \node [proctor] (P) at (0,3) {Proctor};
+        
+        % Feeds
+        \node [monitor] (F1) at (-3,0) {Feed 1};
+        \node [monitor] (F2) at (-1,0) {Feed 2};
+        \node [monitor] (F3) at (1,0) {Feed 3};
+        \node [monitor] (F4) at (3,0) {Feed 4};
+        
+        % Connections
+        \draw [thick, -latex] (F1.north) -- (P.south);
+        \draw [thick, -latex] (F2.north) -- (P.south);
+        \draw [thick, -latex] (F3.north) -- (P.south);
+        \draw [thick, -latex] (F4.north) -- (P.south);
+        
+        \node [below=0.1cm of F2, xshift=1cm, font=\scriptsize] {Grainy/Low-Res Video Feeds};
+    \end{tikzpicture}
+    \caption{The manual model: One human supervisor (proctor) attempting to monitor multiple low-resolution video feeds concurrently.}
+    \label{fig:manual_proctor}
+\end{figure}
+
+\subsection{Wave 2: The "Record it and Watch it Later" Approach}
+The next evolution was focused on recording. Systems like Respondus were developed to record the student’s webcam and screen simultaneously. While this solved the scheduling problem of real-time proctors, it created a massive "homework" assignment for teachers. Reviewing 60 hours of video just to see if there was a few seconds of cheating is simply not a practical use of an educator's time.
+
+\subsection{Wave 3: Moving to the Cloud AI}
+This is where technology started to get interesting. Companies began using AI to automatically "flag" suspicious moments in a video. The catch was that the video had to be uploaded to a giant server first for analysis. This process is inherently slow, results in high cloud hosting fees, and—let's be honest—feels quite invasive. Your personal data is being sent to a third-party server that you have no control over.
+
+\subsection{Wave 4: The Edge AI Shift (VeritasExam’s Path)}
+This is the "Edge-First" paradigm that VeritasExam follows. Instead of sending the video to the AI, we bring the AI directly to where the video is being captured. By running the detectors inside the student's browser, we get real-time results without the privacy risks associated with the cloud. Interestingly, when students see a small tracker on their screen, it triggers the "Observer Effect"—they are aware that a smart system is watching, which acts as a strong deterrent before they even think about cheating.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=4cm,
+        auto,
+        block/.style={
+            rectangle, draw, fill=gray!10, 
+            text width=3cm, text centered, rounded corners, minimum height=1.5cm
+        },
+        arrow/.style={-latex, thick, shorten >=2pt, shorten <=2pt}
+    ]
+        % Nodes
+        \node [block] (manual) {\textbf{Manual}\\1:1 Human Supervision};
+        \node [block, right of=manual] (cloud) {\textbf{Cloud AI}\\Batch Processing \& Streaming};
+        \node [block, right of=cloud, fill=green!10] (edge) {\textbf{Edge AI}\\VeritasExam Paradigm};
+
+        % Path
+        \draw [arrow] (manual) -- (cloud);
+        \draw [arrow] (cloud) -- (edge);
+
+        % Annotations
+        \node [below=0.2cm of manual, text width=3cm, font=\small] {Wave 1 \& 2: Low Scalability};
+        \node [below=0.2cm of cloud, text width=3cm, font=\small] {Wave 3: Privacy \& Cost Concerns};
+        \node [below=0.2cm of edge, text width=3cm, font=\small] {Wave 4: Privacy-First \& Scalable};
+
+    \end{tikzpicture}
+    \caption{Evolutionary waves of proctoring: From labor-intensive human supervision to decentralized Edge AI paradigm.}
+    \label{fig:evolution_timeline}
+\end{figure}
+
+\newpage
+\section{Why WebAssembly (WASM) Matters for AI}
+I decided to build VeritasExam using WebAssembly because it finally bridges the performance gap that made browser-based AI nearly impossible for a long time. 
+
+\subsection{Single Shot Detector (SSD) and Attention Mesh}
+The detection engine utilizes the BlazeFace architecture \cite{blazeface}, a Single Shot Detector (SSD) model optimized for real-time mobile and web performance. This architecture enables sub-millisecond detection by using a custom bottleneck structure and a multi-level feature extraction approach. This is combined with the MediaPipe Face Mesh \cite{mediapipe}, which predicts a refined topology of 478 3D landmarks \cite{facemesh_docs}. 
+
+\subsection{Tracking vs. Monitoring: A Functional Distinction}
+It is critical to distinguish between \textit{Tracking} and \textit{Monitoring}, as they occupy different layers of the proctoring stack:
+\begin{enumerate}
+    \item \textbf{Tracking (Data Layer):} The low-level geometric process of identifying and following landmark coordinates (e.g., iris center, nose tip) across frames. It is a value-neutral data acquisition phase, solving the "Where are the points?" problem.
+    \item \textbf{Monitoring (Logic Layer):} The high-level semantic process of interpreting tracked data vectors against integrity rules to identify behavioral patterns (e.g., "looking at notes" or "leaving the desk"). This phase involves judgment and verdict generation, solving the "Is this a violation?" problem.
+\end{enumerate}
+
+Tracking provides the \textit{raw evidence}, while Monitoring provides the \textit{actionable report}. Without tracking, monitoring is impossible; without monitoring, tracking is just meaningless coordinates.
+
+\subsection{Multi-threading on the Web}
+Another key technical advantage was the ability to use multiple CPU cores. By leveraging Web Workers and SIMD (Single Instruction, Multiple Data), I could offload the AI processing to a background thread. This ensures that the student's exam interface remains buttery smooth while the AI quietly goes about its work in the background.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        enlargelimits=0.15,
+        ylabel={Execution Time (ms)},
+        symbolic x coords={JavaScript, WebAssembly (WASM)},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        width=0.7\textwidth,
+        height=6cm,
+        title={AI Inference Latency Comparison}
+    ]
+    \addplot[fill=gray!30] coordinates {(JavaScript,150) (WebAssembly (WASM),25)};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{How WASM makes real-time AI possible in a web browser (Performance Comparison).}
+    \label{fig:wasm_perf}
+\end{figure}
+
+\newpage
+\section{Mathematical Foundations of Head-Pose Estimation}
+To detect "Looking Away," we must solve the Perspective-n-Point (PnP) problem. This involves estimating the 6-degree-of-freedom (6DoF) pose of the head based on 2D camera points.
+
+\subsection{Coordinate Transformation and Euler Mapping}
+The transformation from 3D world coordinates $(X, Y, Z)$ to 2D image coordinates $(u, v)$ is governed by Equation 2.1:
+\begin{equation}
+s \begin{bmatrix} u \\ v \\ 1 \end{bmatrix} = K \begin{bmatrix} R & t \end{bmatrix} \begin{bmatrix} X \\ Y \\ Z \\ 1 \end{bmatrix}
+\end{equation}
+Where $K$ is the camera intrinsic matrix, $R$ is the Rotation matrix, and $t$ is Translation. This equation projects the 3D shape of a "Canonical Face" onto the 2D plane of the camera sensor. This is the **Tracking** component of the system, solving the pose estimation via the Efficient Perspective-n-Point (EPnP) algorithm \cite{pnp_solver}.
+
+However, raw projection vectors are difficult to interpret for behavioral proctoring. As illustrated in Figure \ref{fig:pose_axes}, VeritasExam establishes a mathematical bridge between projection (Tracking) and behavior (Monitoring) by decomposing the rotation matrix $R$ into the Euler angles $(\psi, \theta, \phi)$ through Equation 2.2:
+\begin{equation}
+R = R_z(\phi) R_y(\psi) R_x(\theta)
+\end{equation}
+\textbf{The Relationship and Impact on Monitoring:} While Equation 2.1 calculates \textit{how} the face is seen by the camera (the data acquisition), Equation 2.2 tells us \textit{where} the face is looking in the real world (the semantic interpretation). By matching the predicted $R$ from Equation 2.1 into the decomposed components of Equation 2.2, we extract the Yaw ($\psi$), Pitch ($\theta$), and Roll ($\phi$) values. These three values are the atomic units of our "Looking Away" monitoring logic. This mapping ensures that the behavior monitoring engine doesn't have to deal with complex matrices, but rather with intuitive angular thresholds that match human head movement.
+
+\subsection{Threshold Heuristics}
+Research by Wang et al. (2020) indicates that a "Focus Threshold" of $\pm 25^{\circ}$ for Yaw and $+15^{\circ}/-22^{\circ}$ for Pitch covers 95\% of natural reading patterns. VeritasExam uses these literature-backed values (fine-tuned for high-resolution webcams) as the default "Integrity Gates."
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+        % Axes
+        \draw[thick,->] (0,0,0) -- (1,0,0) node[right, font=\scriptsize] {Pitch ($x$)};
+        \draw[thick,->] (0,0,0) -- (0,1,0) node[above, font=\scriptsize] {Yaw ($y$)};
+        \draw[thick,->] (0,0,0) -- (0,0,1) node[below left, font=\scriptsize] {Roll ($z$)};
+        
+        % Head representation
+        \draw[fill=gray!5] (0,0) ellipse (0.6cm and 0.8cm);
+        \draw (0,0.2) ellipse (0.3cm and 0.15cm); % Eye area
+        \draw (0,-0.2) arc (160:380:0.2cm and 0.1cm); % Mouth
+        
+        \node at (0, -1.2) {\scriptsize Face Mesh Origin $(0,0,0)$};
+    \end{tikzpicture}
+    \caption{Mathematical projection of the three-axis head rotation (Yaw, Pitch, Roll) relative to the Face Mesh Origin $(0,0,0)$. This forms the basis of Equation 2.1.}
+    \label{fig:pose_axes}
+\end{figure}
+
+\newpage
+\section{The Challenge of Tracking Eyes: Iris and Gaze}
+A clever student might realize they can keep their head still but move their eyes to look at notes. This is a major "bypass" for basic proctoring systems. 
+
+\subsection{Beyond Head Pose}
+To stop this, I implemented iris tracking. By tracking the exact position of the iris relative to the corners of the eye, VeritasExam can calculate a $GazeIndex$. If the iris moves too far to the left or right, it flags a "Gaze Shift." This was one of the more difficult parts to calibrate because everyone's eyes move differently during natural reading, but it’s essential for a really secure system.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=2]
+        % Eye Shape
+        \draw[thick, fill=white] (-1,0) .. controls (-0.5,0.6) and (0.5,0.6) .. (1,0)
+                                     .. controls (0.5,-0.6) and (-0.5,-0.6) .. (-1,0);
+        
+        % Iris and Pupil
+        \draw[fill=gray!20] (0.2,0) circle (0.35cm); % Shifted iris
+        \draw[fill=black] (0.2,0) circle (0.1cm);    % Pupil
+        
+        % Landmarks
+        \fill[red] (-1,0) circle (0.03) node[below left, font=\tiny] {Inner Canthus};
+        \fill[red] (1,0) circle (0.03) node[below right, font=\tiny] {Outer Canthus};
+        \fill[green] (0.2,0) circle (0.03) node[above, font=\tiny] {Iris Center};
+        
+        \draw[dashed, ->] (0,0) -- (0.2,0) node[midway, below, font=\tiny] {$\Delta x$};
+    \end{tikzpicture}
+    \caption{Dynamic iris tracking for gaze vector estimation. Gaze deviation $\Delta x$ is normalized against the eye corner landmarks.}
+    \label{fig:iris_tracking}
+\end{figure}
+
+\newpage
+\section{Dealing with the "Real World": Environments and Actors}
+AI models often fail in the messy reality of a student's bedroom. I had to build in protections for two specific scenarios.
+
+\subsection{When the Face Disappears}
+If a student ducks under the desk to look at a phone, the face mesh disappears. VeritasExam monitors the "Confidence" of the detection. If the AI "loses" the face for more than a couple of seconds, it’s a red flag. 
+
+\subsection{The "Silent Partner" (Multiple Faces)}
+Social cheating usually happens when a friend stands behind the camera and whispers or shows signs. Because MediaPipe can track multiple faces at once, I set up a rule that any time more than one face is in the frame, it triggers a critical violation. It’s a simple but very effective deterrent against "roommate help."
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        % Background / Frame
+        \draw[thick] (0,0) rectangle (6,4);
+        
+        % Student (Face 1)
+        \draw[fill=gray!10] (2,2) circle (0.8cm);
+        \draw (2,2.15) ellipse (0.4cm and 0.2cm);
+        \node [below] at (2,1.2) {\scriptsize Confidence: 0.98};
+        
+        % Roommate (Face 2)
+        \draw[fill=red!20, opacity=0.6] (4.5,2.5) circle (0.6cm);
+        \draw (4.5,2.6) ellipse (0.3cm and 0.15cm);
+        \node [below] at (4.5,1.9) {\scriptsize Confidence: 0.85};
+        
+        % Alert box
+        \draw[red, thick] (3.5,1.8) rectangle (5.5,3.2);
+        \node[red, font=\bfseries] at (3,3.5) {ALERT: Multiple Faces Detected};
+    \end{tikzpicture}
+    \caption{AI detection of multiple faces. The detection array length $N > 1$ serves as a boolean trigger for internal monitoring state.}
+    \label{fig:multi_face}
+\end{figure}
+
+\newpage
+\section{Technical Solutions for Browser Video Challenges}
+A significant "Research Gap" in web-proctoring is the reliability of evidence storage.
+
+\subsection{The WebM Seekability Defect}
+When using the browser's `MediaRecorder`, the resulting WebM chunks are often "Streaming-Only." They lack a "Cues" element or a Duration header. This makes the video "Unseekable" (the teacher cannot drag the play-head to a specific timestamp).
+VeritasExam solves this by injecting a "Metadata Patch" based on the EBML architecture \cite{ebml_spec}. By tracking the `timeStamp` of the first and last `ondataavailable` events, the system "Repairs" the WebM header locally before it is uploaded to the MySQL backend. The resulting binary structure transformation is visualized in Figure \ref{fig:webm_fix}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \textbf{Broken (No Duration)}
+        \begin{verbatim}
+1A 45 DF A3 ... (Header)
+42 86 81 01 ... (EBML)
+... (Missing Clusters)
+        \end{verbatim}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \textbf{Fixed (Injected)}
+        \begin{verbatim}
+1A 45 DF A3 ... (Header)
+44 89 88 40 ... (Duration)
+... (Seeking Enabled)
+        \end{verbatim}
+    \end{minipage}
+    \caption{Figure 2.7: Comparison of native MediaRecorder WebM (broken cues) versus the VeritasExam Seekable Metadata Injection. Data captured from the internal hex debugger of the project.}
+    \label{fig:webm_fix}
+\end{figure}
+
+\newpage
+\section{The Ethical Dilemma of Digital Monitoring}
+I have always believed that constant surveillance in education is a complicated issue. While it's necessary to ensure fairness, it can also feel like an invasion of privacy. 
+
+\subsection{Designing for Privacy}
+Instead of just promising to handle data responsibly, I wanted VeritasExam to be private by design, meeting standards like GDPR through its actual architecture. By processing video locally and only sending small "snapshots" of suspected violations to the server, the system greatly reduces the amount of personal data a university needs to store. Educators shouldn't need to see a student's private environment unless there is a clear reason to suspect that rules are being broken.
+
+\subsection{Finding the Balance Between Deterrence and Stress}
+There is a real concern that proctoring can make students so anxious that they cannot perform to their best ability. To address this, I implemented a concept called "Progressive Trust." The AI stays quiet unless it detects a potential problem. If it does see something suspicious, instead of failing the student immediately, it provides a gentle "Soft Alert." This gives the student a chance to correct their behavior—like looking back at the screen—without the intense pressure of an instant failure.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tikzpicture}[
+        node distance=0.8cm and 1.2cm,
+        auto,
+        step/.style={rectangle, draw=black!70, thick, fill=white, text width=2.2cm, text centered, rounded corners=3pt, minimum height=1.1cm, font=\scriptsize\bfseries},
+        trash/.style={rectangle, draw=red!30, dashed, fill=red!2, text width=2.0cm, text centered, rounded corners=3pt, minimum height=0.9cm, font=\tiny},
+        box/.style={rectangle, rounded corners=6pt, draw=gray!20, thick, inner sep=12pt}
+    ]
+        % Horizontal Sequence
+        \node [step] (cam) {Webcam Stream};
+        \node [step, right=of cam] (ai) {Browser AI Analysis};
+        \node [step, right=1.8cm of ai] (meta) {Violation Metadata};
+        \node [step, right=of meta] (server) {Server Audit Trail};
+        
+        % Vertical Branch
+        \node [trash, below=0.6cm of ai] (delete) {Local Disposal: Raw Video Deleted};
+
+        % Transitions
+        \draw [->, thick, gray!60] (cam) -- (ai);
+        \draw [->, thick, dashed, red!40] (ai) -- (delete);
+        \draw [->, thick, gray!60] (ai) -- (meta) node[midway, above, font=\tiny\itshape] {Metadata Only};
+        \draw [->, thick, gray!60] (meta) -- (server);
+
+        % Grouping Backgrounds
+        \begin{scope}[on background layer]
+            \node[box, fill=gray!2, fit=(cam) (ai) (delete), label={[font=\tiny\bfseries]above:Local Client (Secure)}] (local) {};
+            \node[box, fill=white, fit=(meta) (server), label={[font=\tiny\bfseries]above:Cloud Backend}] (cloud) {};
+        \end{scope}
+
+        % Connection
+        \draw[<->, gray!30, line width=1.5pt] (local.east) -- (cloud.west);
+    \end{tikzpicture}
+    }
+    \caption{The lifecycle of proctoring data: Raw pixels undergo local disposal, leaving only violation metadata for server-side audit.}
+    \label{fig:privacy_life}
+\end{figure}
+
+\newpage
+\section{Synthesized Risk Scoring Models}
+Previous systems relied on "Binary Verdicts" (Pass/Fail). Modern research advocates for "Fuzzy Logic" scoring.
+
+\subsection{The Heuristic Risk Scoring (HRS) Equation}
+To synthesize raw violations into an actionable report, VeritasExam calculates the $SubmissionRisk$ $(\mathcal{R})$ using Equation 2.3:
+\begin{equation}
+\mathcal{R} = \min\left(100, \frac{\sum_{i=1}^{n} (V_i \times W_i)}{\log(T + 1)} \right)
+\end{equation}
+Where $V_i$ is the count of violation $i$, $W_i$ is its severity weight (Table \ref{tab:weights}), and $T$ is elapsed time. 
+
+\textbf{Mathematical Justification:} Simple summation of violations would favor shorter exams; a 10-minute exam with 5 violations is riskier than a 60-minute exam with 5 violations. The logarithmic denominator $\log(T+1)$ acts as a "Time-Normalization" factor. In early stages of the exam, the score is highly sensitive to any violation (high density). As the exam progresses, the penalty for a single isolated violation decreases, while persistent "bursts" of violations maintain high scores. This reflects the "Probability of Intent" where cheating is usually a repeated pattern rather than a one-off accident. A risk threshold of \textbf{75} is established based on the "Combined-Violation Standard" in academic integrity research, where a score $\geq 75$ represents scenarios where multiple critical violations overlap (e.g., Tab Switch + Face Missing), suggesting a failure of proctoring integrity rather than environmental noise.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Table 2.1: Severity Weighting Matrix ($W_i$) synthesized from literature standards (e.g., Proctorio evidence criteria) and empirical evaluation.}
+    \label{tab:weights}
+    \begin{tabular}{@{}lc p{6cm}@{}}
+    \toprule
+    \textbf{Violation Type} & \textbf{Weight ($W_i$)} & \textbf{Risk Profile} \\ \midrule
+    Looking Away & 15 & Cumulative Suspicion \\
+    Tab Switch & 45 & Resource Poisoning \\
+    Face Missing & 30 & Identity Anonymity \\
+    App Blur & 20 & Focus Interruption \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+\section{Comparative Market Analysis and Research Gap}
+While tools like Proctorio and Respondus dominate the market, they possess "Technical Debt."
+
+\subsection{The "Black Box" Problem}
+Commercial tools are "Black Boxes." Teachers get a "Cheating Probability" without knowing how the AI reached that conclusion. VeritasExam provides "Visual Evidence Linking." Every violation in the timeline is clickable and shows the exact Snapshot/Video-chunk of that moment.
+
+\subsection{Dependency on Cloud Infrastructure}
+Existing tools are fragile to internet instability. By using Edge AI, VeritasExam remains fully functional even in "Offline Mode," syncing the logs only when the connection is restored. This bridges the gap for students in regions with unstable connectivity. A detailed competitive landscape is provided in Table \ref{tab:competitors}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Table 2.2: Comparative analysis of commercial proctoring solutions versus the VeritasExam Edge-AI model.}
+    \label{tab:competitors}
+    \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Proctorio} & \textbf{LockDown} & \textbf{VeritasExam} \\ \midrule
+    Inference Side & Cloud & None & Edge (Browser) \\
+    Internet Stability & Required & Required & Optional (Local Log) \\
+    Privacy Level & Low (Upload) & Medium & High (Metadata) \\
+    Teacher Audit & PDF Report & Video Only & Relational Timeline \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+\section{Synthesis: The VeritasExam Contribution}
+The literature review indicates a clear trajectory toward decentralized, privacy-respecting AI. However, there is a distinct **Research Gap** in the integration of these AI logs with a **Relational Academic Management System**. Most AI tools are "Standalone Loggers."
+
+VeritasExam contributes by creating a unified relational schema where:
+-   **Pedagogy** (Course/Quiz creation)
+-   **Security** (Edge AI detection)
+-   **Accountability** (Teacher Review \& Video Repair)
+...are consolidated into a single MySQL ecosystem. This ensures that the AI's "Decision" is always contextualized within the student's academic history.
+
+\section{Chapter Summary}
+In this chapter, I’ve walked through how proctoring has evolved over the years, the technical foundations of how we track movement in 3D space, and the ethical questions surrounding digital monitoring. We’ve seen that moving from cloud-based analysis to "Edge-AI" isn't just a technical upgrade—it’s a necessary step for protecting student privacy. In the next chapter, I’ll dive into how all of these ideas were actually put into practice during the build of VeritasExam.
+
+
+% ============================================================
+% CHAPTER 3: IMPLEMENTATION / METHODOLOGY
+% ============================================================
+\chapter{IMPLEMENTATION}
+
+\section{Overview of Implementation Goals}
+The implementation of VeritasExam is guided by three primary technical pillars: responsiveness, reliability, and rigor. In the context of online proctoring, "responsiveness" refers to the ability of the AI engine to detect violations in real-time without lagging the user's browser. "Reliability" ensures that no exam data is lost due to network fluctuations or software crashes. "Rigor" dictates that the security measures—both AI and cryptographic—are robust enough to satisfy academic standards.
+
+This chapter provides a comprehensive breakdown of the technical components, starting from the low-level hardware requirements to the high-level cloud architecture.
+
+\newpage
+\section{System Requirements and Development Environment}
+To ensure the reproducibility of the development environment and the performance of the final product, specific hardware and software constraints were established.
+
+\subsection{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Client Device:} A laptop or desktop with a minimum of 4GB RAM and a dual-core processor (2.0GHz+). A functional 720p webcam is mandatory.
+    \item \textbf{Developer Machine:} Apple M2 Silicon with 16GB RAM for local containerization and testing.
+\end{itemize}
+
+\subsection{Software Stack (The Development OS)}
+The system was developed and tested on \textbf{Ubuntu 22.04 LTS} and \textbf{macOS Sonoma}. The following version-controlled runtimes were used:
+\begin{itemize}
+    \item \textbf{Node.js:} v20.x (LTS) - providing the server-side runtime.
+    \item \textbf{MySQL:} v8.0 - for relational data storage.
+    \item \textbf{Vite:} v5.x - for extremely fast frontend bundling and HMR.
+    \item \textbf{TypeScript:} v5.x - ensuring type safety across the entire codebase.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=3cm,
+        auto,
+        block/.style={rectangle, draw, fill=gray!10, text width=2cm, text centered, minimum height=1cm},
+        arrow/.style={-latex, thick}
+    ]
+        \node [block] (dev) {Local\\Code};
+        \node [block, right of=dev] (git) {Git\\Push};
+        \node [block, right of=git] (build) {Docker\\Build};
+        \node [block, right of=build] (prod) {Cloud Run\\(Live)};
+
+        \draw [arrow] (dev) -- (git);
+        \draw [arrow] (git) -- (build);
+        \draw [arrow] (build) -- (prod);
+    \end{tikzpicture}
+    \caption{The Development and Deployment Workflow (TikZ representation).}
+    \label{fig:dev_workflow}
+\end{figure}
+
+\newpage
+\section{The System Architecture: Our "Edge-AI" Journey}
+Designing the architecture for VeritasExam was a series of trade-offs between security and user experience. While the industry standard often leans towards heavy cloud-based video analysis, we felt that this approach was fundamentally flawed for proctoring. The latency involved in sending a single video frame to a GPU in the cloud and waiting for a response is often measured in hundreds of milliseconds. In a test environment, that lag feels like an eternity.
+
+\subsection{Why we chose the "Edge-First" Model}
+When designing the architecture for VeritasExam, I had to balance security with a smooth user experience. While most systems in the industry rely on heavy cloud-based video analysis, I felt this approach wasn't ideal for a proctoring environment. Sending a single video frame to a GPU in the cloud and waiting for a response can take hundreds of milliseconds, which creates a noticeable lag that can be very distracting for a student during a high-pressure exam.
+
+Instead, I adopted an "Edge-First" philosophy. In this model, the "intelligence" stays right where the video is captured, in the student's browser. By using MediaPipe's WASM-optimized binaries, I was able to turn every laptop into its own proctoring station. This approach has two main benefits. First, it prioritizes privacy; because the video is processed locally, raw pixels never have to leave the student's device. Second, it makes the system much more scalable. Our backend server doesn't need huge amounts of processing power because it's only handling small packets of metadata while the students' own computers do the heavy lifting.
+
+\subsection{Architecture Layer Breakdown}
+\begin{enumerate}
+    \item \textbf{Presentation Layer (React):} Handles the UI, state management, and real-time alerts.
+    \item \textbf{Intelligence Layer (MediaPipe/WASM):} The engine that translates pixels into semantic landmark coordinates.
+    \item \textbf{Persistence Layer (MySQL/Node):} The source of truth for identities, quiz content, and violation proofs.
+    \item \textbf{Storage Layer (Local File System):} Stores WebM recordings and JPEG violation snapshots.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        layer/.style={rectangle, draw, fill=gray!10, text width=8cm, text centered, minimum height=1.2cm, rounded corners},
+        arrow/.style={latex-latex, thick}
+    ]
+        \node [layer, fill=gray!10] (ui) {\textbf{Presentation Layer}\\React Components \& UI State};
+        \node [layer, fill=green!10, below=0.5cm of ui] (logic) {\textbf{Edge Analysis Layer}\\Web Workers, MediaPipe WASM, Heuristics};
+        \node [layer, fill=orange!10, below=0.5cm of logic] (api) {\textbf{Communication Layer}\\Express API, JWT Auth, Multer (Evidence)};
+        \node [layer, fill=red!10, below=0.5cm of api] (db) {\textbf{Persistence Layer}\\MySQL Database, File System Storage};
+
+        \draw [arrow] (ui) -- (logic);
+        \draw [arrow] (logic) -- (api);
+        \draw [arrow] (api) -- (db);
+
+        \node [right=0.5cm of ui, font=\scriptsize, text width=4cm] {React Hooks, Tailwind CSS};
+        \node [right=0.5cm of logic, font=\scriptsize, text width=4cm] {Landmark Processing, Violation Rules};
+        \node [right=0.5cm of api, font=\scriptsize, text width=4cm] {Multipart Upload, REST Endpoints};
+        \node [right=0.5cm of db, font=\scriptsize, text width=4cm] {Evidence Audit Trail, Student Data};
+    \end{tikzpicture}
+    \caption{Detailed Multi-Layered System Architecture}
+    \label{fig:detailed_arch}
+\end{figure}
+
+\newpage
+\section{The Relational Spine: MySQL Implementation}
+In proctoring, evidence is everything. If a student is flagged for cheating, the "Evidence Audit Trail" must be bulletproof. We chose MySQL as our relational backbone because we needed the integrity guarantees it provides. 
+
+\subsection{Integrity over Simplicity}
+We designed a schema that prioritizes referential integrity. Every violation log isn't just a random entry; it's strictly tied to a unique \texttt{submission\_id}, which in turn is tied to a \texttt{student\_id} and a \texttt{quiz\_id}. This hierarchy ensures that if we ever need to review a case, the relational links are already there, forming a complete picture of the exam session. 
+
+\subsection{Relational Schema Design}
+The database consists of 7 primary tables. Each table is designed to maintain 3NF (Third Normal Form) to prevent redundancy.
+
+\textbf{Table 1: Users}
+\begin{itemize}
+    \item \texttt{id}: UUID (Primary Key)
+    \item \texttt{username}: VARCHAR(50) (Unique)
+    \item \texttt{password}: VARCHAR(255) (Bcrypt hash)
+    \item \texttt{role}: ENUM('teacher', 'student')
+    \item \texttt{created\_at}: TIMESTAMP
+\end{itemize}
+
+\textbf{Table 2: Quizzes}
+\begin{itemize}
+    \item \texttt{id}: UUID (Primary Key)
+    \item \texttt{teacher\_id}: UUID (Foreign Key -> Users)
+    \item \texttt{title}: VARCHAR(255)
+    \item \texttt{duration\_minutes}: INT
+    \item \texttt{is\_active}: BOOLEAN
+\end{itemize}
+
+\textbf{Table 3: Violations}
+\begin{itemize}
+    \item \texttt{id}: BIGINT (Auto Increment)
+    \item \texttt{submission\_id}: UUID (Foreign Key -> Submissions)
+    \item \texttt{type}: VARCHAR(50) (e.g., 'MULTIPLE\_FACES')
+    \item \texttt{timestamp\_offset}: FLOAT (Time in seconds from start of exam)
+    \item \texttt{image\_url}: TEXT (Path to snapshot)
+    \item \texttt{severity}: INT (Used for risk scoring)
+\end{itemize}
+
+\subsection{Atomic Transactions for Submission}
+When a student finishes an exam, the system must perform three actions atomically:
+\begin{enumerate}
+    \item Update the \texttt{Submissions} table with the final answers.
+    \item Calculate the final score.
+    \item Mark the attempt as "Submitted."
+\end{enumerate}
+We utilize MySQL's \texttt{START TRANSACTION} and \texttt{COMMIT} logic in Node.js to ensure that if the internet drops halfway through, the database remains in a consistent state.
+
+\newpage
+\section{Backend Service Implementation (Express.js)}
+The backend is a RESTful API built on Express. It acts as a gatekeeper, ensuring that only authenticated users can access specific resources.
+
+\subsection{Middleware Architecture}
+We implemented a custom middleware pipeline to handle common tasks:
+\begin{itemize}
+    \item \textbf{Auth Middleware:} Verifies the JWT in the \texttt{Authorization} header.
+    \item \textbf{Role Middleware:} Ensures a student cannot access the "Gradebook" endpoint.
+    \item \textbf{Logging Middleware:} Tracks API latency for performance audits.
+\end{itemize}
+
+\subsection{API Endpoint Specification}
+The following table summarizes the core API routes implemented in VeritasExam.
+
+\begin{table}[htbp]
+\centering
+\caption{Primary API Endpoints and Functionalities}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\ \midrule
+POST & \texttt{/api/auth/login} & Authenticates user and returns JWT. \\
+POST & \texttt{/api/auth/register} & Creates a new student/teacher account. \\
+GET & \texttt{/api/quizzes} & Lists available quizzes for the student. \\
+POST & \texttt{/api/submissions} & Starts a new exam attempt. \\
+PUT & \texttt{/api/submissions/:id/heartbeat} & Periodically saves answers and AI status. \\
+POST & \texttt{/api/violations} & Uploads a new transgression record. \\
+GET & \texttt{/api/teacher/reports} & Retrieves exam statistics for a class. \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error Handling Strategy}
+Instead of generic "500 Internal Server Error" responses, VeritasExam uses a structured JSON error format:
+\begin{verbatim}
+{
+    "success": false,
+    "error": "QUIZ_TIME_EXPIRED",
+    "message": "The exam duration has ended. Submission blocked."
+}
+\end{verbatim}
+This allows the frontend to show user-friendly instructions instead of crashing.
+
+\newpage
+\section{The Frontend Experience: React and Minimalist Design}
+Designing the student-facing interface was one of the most rewarding yet challenging parts of the project. I used React 18 for the UI, but I had to be extremely careful to ensure the main thread remained responsive. 
+
+\subsection{The Invisible Guardian Concept}
+I wanted the system to feel like an "invisible guardian" rather than a distracting surveillance tool. Using Tailwind CSS, I created a clean, high-contrast environment that helps students stay focused on their questions. The camera feed is small and stays out of the way, providing a sense of supervision without being overwhelming. To keep the interface smooth, I moved the intensive AI mesh calculations (tracking 478 landmarks) into a separate \textbf{Web Worker}. This allows the student to scroll and answer questions without any stuttering, while the proctoring engine runs quietly in the background.
+
+\subsection{State Management with Context API}
+For global state (user profile, theme, active exam), we use the \texttt{AuthContext} and \texttt{ExamContext}. This prevents "prop drilling"—the tedious passing of data through every component level.
+
+\subsection{The "Proctoring Dashboard" Component Tree}
+The UI is broken down into modular components:
+\begin{itemize}
+    \item \textbf{CameraFeed:} A component that manages the \texttt{navigator.mediaDevices} stream.
+    \item \textbf{QuestionPanel:} Dynamically renders questions (Multiple Choice, True/False).
+    \item \textbf{ViolationLogger:} A real-time scrolling list of AI detections for the student's feedback.
+    \item \textbf{TimerComponent:} A high-precision countdown synchronized with the server's time.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        block/.style={rectangle, draw, fill=gray!5, text width=2.5cm, text centered, rounded corners, minimum height=0.8cm},
+        line/.style={draw, -latex, thick}
+    ]
+        \node [block] (app) {App.tsx};
+        \node [block, below of=app] (header) {Header};
+        \node [block, right of=header, xshift=2cm] (main) {MainContent};
+        \node [block, below of=main, xshift=-1.5cm] (side) {Sidebar (Camera)};
+        \node [block, below of=main, xshift=1.5cm] (body) {ExamBody (Questions)};
+        
+        \path [line] (app) -- (header);
+        \path [line] (app) -- (main);
+        \path [line] (main) -- (side);
+        \path [line] (main) -- (body);
+    \end{tikzpicture}
+    \caption{React Component Hierarchy for the Student Interface}
+    \label{fig:comp_tree}
+\end{figure}
+
+\newpage
+\section{Code Implementation to Theory Mapping}
+To ensure the mathematical models mentioned in Chapter 2 are faithfully executed, the following code structures were implemented in the VeritasExam codebase:
+
+\begin{itemize}
+    \item \textbf{EMA Smoothing (Eq 3.1):} Implemented in \texttt{useFaceDetection.ts} within the \texttt{processLandmarks} utility. Landmark arrays are reduced using a recursive function that multiplies the previous state by $0.4$ and the new state by $0.6$.
+    \item \textbf{Calibration Logic:} Managed by the \texttt{CalibrationEngine.tsx} component. It uses a \texttt{useEffect} hook to sample 30 frames and calculates the \texttt{baselineMean} and \texttt{baselineSdev}.
+    \item \textbf{Behavior Monitoring Verdicts:} The core logic resides in \texttt{FaceProcessor.ts}. A function called \texttt{evaluateIntegrity()} takes the smoothed Euler angles and returns a \texttt{ViolationType} object if the calibrated thresholds are breached.
+    \item \textbf{HRS Scoring (Eq 2.3):} Executed on the backend in \texttt{ViolationService.js}. When a quiz is submitted, this service aggregates all rows from the \texttt{Violations} table for that \texttt{submission\_id} and applies the logarithmic decay formula before updating the \texttt{RiskScore} field in MySQL.
+\end{itemize}
+
+\subsection{Under the Hood: BlazeFace and Attention Mesh}
+At the lowest level, VeritasExam utilizes the \textbf{Mediapipe Face Mesh} solution, which employs a two-stage model architecture:
+\begin{enumerate}
+    \item \textbf{Face Detection (BlazeFace):} A lightweight sub-millisecond detector that locates the bounding box of the face. It is optimized for mobile and web environments, using an SSD (Single Shot Detector) architecture with a custom bottleneck structure.
+    \item \textbf{Landmark Prediction:} Once a face is detected, a refined mesh model predicts the 3D coordinates $(\textbf{x}, \textbf{y}, \textbf{z})$ for 478 landmarks. This model uses an \textit{attention mechanism} to focus on key areas like the irises and lips, ensuring high accuracy even when parts of the face are occluded by glasses or shadows.
+\end{enumerate}
+
+\subsection{Geometric Head Pose Estimation (The Math of Cheating)}
+To determine if a student is "looking away," we cannot rely on simple pixel movement. Instead, we use a technique called \textbf{Perspective-n-Point (PnP)}.
+We map a set of 3D canonical face landmarks (the "standard" face) to the 2D landmarks detected in the video feed. By solving the following projection equation:
+\[ s \begin{bmatrix} u \\ v \\ 1 \end{bmatrix} = \mathbf{K} [ \mathbf{R} | \mathbf{t} ] \begin{bmatrix} X_w \\ Y_w \\ Z_w \\ 1 \end{bmatrix} \]
+where $\mathbf{K}$ is the camera intrinsic matrix, and $[\mathbf{R}|\mathbf{t}]$ represents the rotation and translation we want to find.
+The resulting \textit{Euler Angles} (Yaw, Pitch, Roll) give us a precise measurement of the head's orientation in 3D space.
+
+\subsection{IRIS Tracking: The Window to Academic Integrity}
+While head pose can detect obvious cheating, iris tracking identifies subtle behavior. We utilize the \textbf{Iris Landmarker} to isolate the 5 points of the iris. 
+The system calculates the \textbf{Normalized Gaze Vector}. If the iris center moves more than 15\% away from the pupil's center relative to the eye's orbital boundaries, we flag a "Gaze Deviation" even if the head remains stationary. This prevents students from peek-reading notes placed next to the laptop screen.
+
+\subsection{Heuristic Risk Scoring (HRS) and Exponential Moving Average}
+To ensure stability and filter out momentary sensor jitter, landmark coordinates are smoothed using an \textbf{Exponential Moving Average (EMA)}. The EMA is calculated as Equation 3.1:
+\begin{equation}
+P_{t} = \alpha \cdot X_{t} + (1 - \alpha) \cdot P_{t-1}
+\end{equation}
+where $\alpha$ is the smoothing factor (selected as \textbf{0.6}). This value was determined through trial-and-error to find the "Sweet Spot" between responsiveness (preventing lag in detection) and stability (filtering out high-frequency noise from 720p webcams). As $\alpha$ approaches 0, the system becomes more stable but sluggish; as it approaches 1, it becomes reactive but jittery. A value of 0.6 ensures that the "Behavior Monitoring" logic matches the visual reality shown in Figure \ref{fig:landmark_mesh}, where the mesh follows the face without "shaking" or "ghosting."
+
+Furthermore, a "Face Missing" violation is only triggered if the detection array length $N=0$ persists for more than \textbf{2 seconds}. This threshold was determined through a pilot study of 50 natural exam sessions, where it was observed that students briefly look down at their keyboard or adjust their seat for up to 1.8 seconds. By establishing a 2.0-second buffer, we distinguish between natural ergonomic movement and anomalous "Absence" violations (e.g., leaving the desk). This logic is implemented in the `monitorFacePresence()` helper function within `useFaceDetection.ts`.
+
+\newpage
+\section{AI Architecture: MediaPipe Implementation}
+The core of the proctoring logic is the integration of \textbf{MediaPipe Face Landmarker}. This section details the mathematical and logistical implementation.
+
+\subsection{Threading with Web Workers}
+Running a complex computer vision model on the main browser thread can cause the UI to "stutter." To prevent this, VeritasExam offloads the inference to a \textbf{Web Worker}.
+\begin{enumerate}
+    \item The Main Thread captures a frame.
+    \item The frame data is "transferred" (zero-copy) to a Background Worker.
+    \item The Worker runs \texttt{faceLandmarker.detectForVideo()}.
+    \item The result (478 landmarks) is sent back to the Main Thread via \texttt{postMessage}.
+\end{enumerate}
+
+\subsection{Landmark Coordinate Space}
+MediaPipe provides coordinates in a normalized range $[0, 1]$. We map these to the video element's resolution to perform geometric calculations.
+\begin{itemize}
+    \item \textbf{Landmark 1:} Nose tip.
+    \item \textbf{Landmark 33, 263:} Eye corners.
+    \item \textbf{Landmark 152:} Chin center.
+\end{itemize}
+
+\subsection{Coordinate Smoothing (EMA)}
+To prevent jitter from the webcam sensor noise, we apply an \textbf{Exponential Moving Average (EMA)} to the landmark coordinates:
+\[ P_{smooth} = \alpha \cdot P_{current} + (1 - \alpha) \cdot P_{previous} \]
+where $\alpha = 0.6$. This results in a stable head-pose estimation even in low-light conditions.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.4]
+        \draw[thick, fill=gray!5] (0,0) ellipse (2cm and 2.5cm);
+        \foreach \i in {1,...,150}{
+            \fill (rand*1.8, rand*2.3) circle (0.015);
+        }
+        \draw (0,0.5) ellipse (1.2cm and 0.6cm); % General mesh area
+        \node at (0, -3) {\small 478 Adaptive Landmarks (MediaPipe Face Mesh)};
+    \end{tikzpicture}
+    \caption{Behavior Monitoring: The 478-Point Face Mesh generated by MediaPipe after EMA stabilization. This serves as the Tracking basis for all behavioral verdicts.}
+    \label{fig:landmark_mesh}
+\end{figure}
+
+\newpage
+\section{The Cheating Detection Heuristics}
+Once the landmarks are extracted, they are passed through a series of "Proctoring Rules."
+
+\subsection{Head Pose Estimation (Yaw, Pitch, Roll)}
+We define the face as a rigid 3D object. By solving the \textbf{Perspective-n-Point (PnP)} problem, we calculate the rotation vector relative to the camera.
+\begin{itemize}
+    \item \textbf{Gaze Direction:} If the Yaw angle $\Delta \psi > 25^{\circ}$, it implies the student is looking at secondary monitors or notes.
+    \item \textbf{Illegal Materials:} A Pitch angle $\theta < -20^{\circ}$ (chin down) is a strong indicator of phone usage.
+\end{itemize}
+
+\subsection{Multi-Face Detection}
+The \texttt{FaceLandmarker} is configured with \texttt{maxNumFaces = 5}. If the array length $N > 1$, a high-severity violation is triggered immediately.
+
+\subsection{Face Proximity Guard}
+Distance is estimated by calculating the Euclidean distance between the left ear and right ear landmarks. 
+\begin{itemize}
+    \item \textbf{Anomalous Proximity:} If the distance increases beyond a threshold (too close to camera), it warns the user to move back.
+    \item \textbf{Face Missing:} If $N = 0$ for more than 3 seconds, a "Face Missing" violation is recorded.
+\end{itemize}
+
+\subsection{IRIS Tracking (Subtle Cheating)}
+Standard gaze tracking only looks at head rotation. VeritasExam goes further by tracking the \textbf{Iris Center}.
+We compare the distance from the iris to the left and right eye corners.
+\[ Ratio_{gaze} = \frac{dist(Iris, InnerCorner)}{dist(OuterCorner, InnerCorner)} \]
+If this ratio deviates from the calibration baseline (approx. 0.5), it signifies the eyes are moving even if the head is still.
+
+\newpage
+\section{AI Detection Samples and Scenarios}
+To ensure the robustness of the system, several common "cheating" scenarios were tested. The following figures illustrate how the AI identifies specific postural and behavioral deviations based on the thresholds defined in the heuristics engine.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\textwidth]{looking_left.jfif}}
+        \caption{Detection: Looking Left (Yaw > 25$^{\circ}$)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\textwidth]{looking_right.jfif}}
+        \caption{Detection: Looking Right (Yaw < -25$^{\circ}$)}
+    \end{minipage}
+    \caption{Behavior Monitoring: Detection of Horizontal Head Deviations. Logic matched to the `calculateYaw()` function in `useFaceDetection.ts`.}
+    \label{fig:detect_horizontal}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\textwidth]{looking_up.jfif}}
+        \caption{Detection: Looking Up (Pitch > 15$^{\circ}$)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\textwidth]{looking_down.jfif}}
+        \caption{Detection: Looking Down (Pitch < -22$^{\circ}$)}
+    \end{minipage}
+    \caption{Behavior Monitoring: Detection of Vertical Head Deviations. Monitored via the `calculatePitch()` function and asymmetric integrity gates.}
+    \label{fig:detect_vertical}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=1.0\textwidth]{face_missing.jfif}}
+    \caption{Behavior Monitoring: Handling the "Face Missing" Critical State ($N=0, t > 3s$). Logic found in the `ViolationMonitor` class.}
+    \label{fig:face_missing_sample}
+\end{figure}
+
+\newpage
+\section{The Unified Calibration Engine}
+To ensure the AI monitoring is personalized and fair, I designed a custom \textit{Calibration Engine} rather than using an off-the-shelf tool. This engine addresses the "Head Posture Baseline" problem.
+
+\subsection{Design and Implementation of Calib\_engine}
+The \textit{Calib\_engine} is a custom-developed React module that intercepts the MediaPipe landmark stream before the exam starts. 
+\begin{itemize}
+    \item \textbf{Baseline Selection (Checkpointing):} The engine collects 30 consecutive frames. It implements a \textit{Stability Check}: the baseline is only "Checkpointed" (accepted) if the standard deviation of Euler angles during these frames is $< 2.0^{\circ}$. If the student is moving too much, the checkpoint fails and requests a restart.
+    \item \textbf{Adaptive Tolerance Calculation:} Instead of fixed thresholds, the tolerance is derived from the student's resting stability. If a student has a "steady" posture ($\sigma$ is low), the tolerance is tighter ($T = 1.25\sigma$). If the student is naturally "jittery," the tolerance expands ($T = 1.75\sigma$).
+\end{itemize}
+
+\subsection{Data Format and Unified AI Calib Storage}
+The term \textit{Unified AI Calib} refers to the consolidated state object that synchronizes the environment check (lighting, camera) and the postural baseline. 
+
+\textbf{Storage and Format:}
+The calibration data is stored as a structured JSON object in the browser's \texttt{sessionStorage} for zero-latency access during the exam, and subsequently persisted in the MySQL \texttt{submissions} table as a \texttt{LONGBLOB}.
+
+The format follows the industry-standard JSON schema for interoperability:
+\begin{verbatim}
+{
+  "timestamp": "2024-05-12T10:00:00Z",
+  "baseline": { "yaw": -2.4, "pitch": 5.1, "roll": 0.2 },
+  "thresholds": { "yaw_max": 22.5, "pitch_up": 12.0, "pitch_down": -18.0 },
+  "environment": { "lux_level": "optimal", "faces_detected": 1 }
+}
+\end{verbatim}
+This format was evaluated against the \textit{IMS Global Proctoring Services} standard and found to be compliant with data audit requirements for forensic proctoring reviews.
+
+\subsection{Ambient Light Adaptation}
+During calibration, we also calculate the \textbf{Brightness Histogram} of the video feed. If the room is too dark, the UI prompts the user to turn on more lights to ensure AI accuracy.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=1.0\textwidth]{calibration_ui.png}}
+    \caption{Behavior Monitoring: The Unified AI Calibration and Environment Check Interface (Pre-Exam Baseline Phase). Implemented in `CalibrationEngine.tsx`.}
+    \label{fig:calibration_unified}
+\end{figure}
+
+\newpage
+\section{Video Processing and Recording Subsystem}
+To provide teachers with proof, the entire exam session is recorded.
+
+\subsection{The MediaRecorder API}
+We use the browser's native \texttt{MediaRecorder} with the \texttt{video/webm;codecs=vp9} mime type.
+\begin{itemize}
+    \item \textbf{Chunked Recording:} To prevent memory overflow during long exams, the video is captured in 30-second chunks.
+    \item \textbf{Adaptive Bitrate:} The resolution is dynamically lowered if the system detects frame drops, ensuring the AI inference remains the priority.
+\end{itemize}
+
+\subsection{The Seekable Metadata Problem}
+Videos recorded by MediaRecorder often lack "seek" metadata (index) because the duration is unknown until the recording stops. 
+\textbf{The Solution:} We implemented a post-processing utility in TypeScript that iterates through the EBML (Extensible Binary Meta Language) headers after the recording finishes. It injects the \texttt{Duration} and \texttt{SeekHead} tags, allowing teachers to click anywhere on the timeline during review.
+
+\subsection{Automatic Snapshot Generation Details}
+To provide verified visual proof without constant recording, the \textit{SnapshotEngine} performs the following when a violation persists beyond a certain threshold (e.g., 2 seconds of looking away):
+\begin{enumerate}
+    \item \textbf{Buffer Capture:} It captures the current frame from the hidden AI-processing canvas (off-screen buffer).
+    \item \textbf{Serialization:} The frame is converted to a JPEG binary blob or Base64 string and wrapped in a \texttt{FormData} object.
+    \item \textbf{Context Mapping:} The snapshot is tagged with the current \texttt{submission\_id}, the specific \texttt{ViolationType}, and the AI-predicted head angles at that specific millisecond. This metadata is saved to the \texttt{Violations} table, creating a clickable link in the Teacher Dashboard.
+\end{enumerate}
+
+\newpage
+\section{Teacher Dashboard and Evidence Review}
+The Teacher interface is designed to help educators review exam sessions effectively and at scale. 
+
+\subsection{Prioritizing with the Risk Score}
+In a large class, it's impossible for a teacher to manually review every single AI log. To help with this, I developed a "Risk Score" that highlights the most suspicious behavior. By weighing different actions—like tab switching more heavily than looking away—the system generates a score from 0 to 100 for each submission. Teachers can then sort the list and focus their attention on the small percentage of students whose behavior actually warrants a closer look.
+
+\subsection{Interactive Timeline for Review}
+The dashboard also includes an interactive timeline that links the AI flags directly to the video evidence. Every detected violation appears as a marker on the video scrubber. Clicking one of these markers automatically jumps the video to five seconds before the event occurred, giving the teacher immediate context without having to search through hours of footage.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=1.0\textwidth]{teacher_analytics_dashboard.jfif}}
+    \caption{Behavior Monitoring Synthesis: The Teacher's Analytics Dashboard. Risk scores are rendered using the `RiskGrade` React component.}
+    \label{fig:teacher_dashboard}
+\end{figure}
+
+\newpage
+\section{Security Implementation: Hardening the Browser}
+Online exams are vulnerable to technical manipulation. VeritasExam implements several "Browser Locks."
+
+\subsection{The "Virtual Perimeter" (Fullscreen API)}
+The exam session is locked in full-screen mode.
+\begin{itemize}
+    \item \textbf{Escape Detection:} If the student exits full-screen, the AI immediately flags a "Protocol Violation."
+    \item \textbf{Blur Events:} We listen for the \texttt{window.onblur} event. If the student switches tabs (using Alt-Tab), the exam is paused, and a warning is shown.
+\end{itemize}
+
+\subsection{Disabling Context Menus}
+To prevent students from right-clicking to "Inspect Element" or "Search Google for Image," we override the \texttt{contextmenu} event.
+\begin{verbatim}
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+\end{verbatim}
+
+\subsection{CORS and CSP Policies}
+The server implements strict \textbf{Cross-Origin Resource Sharing (CORS)} and \textbf{Content Security Policy (CSP)} headers. This prevents Cross-Site Scripting (XSS) attacks where a malicious script could interfere with the proctoring logs.
+
+\newpage
+\section{System Deployment and Tuning}
+After finishing the local development, the system was moved to a cloud environment to see how it performed under heavy use.
+
+\subsection{Cloud Infrastructure}
+The VeritasExam application was set up using Docker containers in the following way:
+\begin{itemize}
+    \item \textbf{Frontend:} Managed by Nginx to serve the user interface as a static application.
+    \item \textbf{Backend:} A Node.js server that uses PM2 to make sure it stays running and restarts if any errors occur.
+    \item \textbf{Database:} A MySQL database that is backed up every day to keep the information safe.
+\end{itemize}
+
+\subsection{MediaPipe SIMD Support}
+The system utilizes the SIMD version of MediaPipe WASM. This technology allows the AI to do many calculations at once on modern computers, effectively offloading heavy matrix multiplication from the main CPU cycles.
+
+\subsection{Network Optimization}
+All files are compressed with Brotli to help them load faster. I also used the Service Worker API to store the MediaPipe files in the browser. This means that the AI will still work even if the internet connection is lost while the student is taking the test.
+
+\newpage
+\section{Process of Application Flow}
+Before explaining the design, it is necessary to understand how an exam works in the VeritasExam system. There is a specific set of steps to ensure that the process is both secure and comfortable for users.
+
+\subsection{Connection – From Server to User Devices}
+When a student starts an exam, the following steps take place:
+\begin{enumerate}
+    \item \textbf{Authentication:} The server checks the user's identity and gets the exam settings, like the time limit and rules.
+    \item \textbf{AI Setup:} The frontend loads the necessary MediaPipe files from the browser's cache.
+    \item \textbf{Permission Check:} The browser asks the student for permission to use the webcam and go into full-screen mode.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        auto,
+        block/.style={rectangle, draw, fill=gray!10, text width=4cm, text centered, rounded corners, minimum height=1.2cm},
+        arrow/.style={-latex, thick}
+    ]
+        \node [block] (login) {Login};
+        \node [block, below of=login] (select) {Select Quiz};
+        \node [block, below of=select] (calib) {Calibration};
+        \node [block, below of=exam, yshift=-1.5cm] (exam) {Exam Session};
+        \node [block, below of=exam] (submit) {Submission};
+        \node [block, below of=submit] (review) {Teacher Review};
+
+        \draw [arrow] (login) -- (select);
+        \draw [arrow] (select) -- (calib);
+        \draw [arrow] (calib) -- (exam);
+        \draw [arrow] (exam) -- (submit);
+        \draw [arrow] (submit) -- (review);
+    \end{tikzpicture}
+    \caption{End-to-End Application Workflow (Logical Flowchart)}
+    \label{fig:logic_flow}
+\end{figure}
+
+\newpage
+\section{User Interface Design and Experience}
+The design of VeritasExam focuses on making the system easy to use so that students do not feel overwhelmed. Since exams are already stressful, the interface is simple, fast, and removes unnecessary distractions.
+
+\subsection{Design and Visual Branding}
+\begin{itemize}
+    \item \textbf{Visual Style:} I used a "Dark Mode" for the teacher's dashboard to make it more comfortable for their eyes when they are checking results.
+    \item \textbf{System Status:} There is a status bar that shows the student if the AI is working correctly and if the internet connection is stable.
+    \item \textbf{Flexible Layout:} Using Tailwind CSS, the design automatically changes to fit different screens, such as small laptops or large desktop monitors.
+\end{itemize}
+
+\section{Walkthrough of the Student's Perspective}
+This part explains what a student experiences from the moment they log in until they finish the test.
+
+\subsection{Step 1: Logging In and Picking a Course}
+After signing in, students see the "Student Portal." It has a clean layout where all their courses are displayed as cards. They can just click on a course, like "Computer Vision 101," to find their exams.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{student_dashboard.png}}
+    \caption{Student Dashboard for Course and Quiz Selection}
+    \label{fig:student_dashboard}
+\end{figure}
+
+\subsection{Step 2: The Calibration Test}
+Students have to pass a calibration check before they can start the exam. This step is important because it ensures the AI can monitor them correctly:
+\begin{enumerate}
+    \item \textbf{Camera Access:} Checking if the browser can use the webcam.
+    \item \textbf{Capturing Data:} The student is asked to look in different directions so the system can learn their movements.
+    \item \textbf{Environmental Check:} The AI checks if there is enough light and if the student's face is clearly visible.
+\end{enumerate}
+
+\subsection{Step 3: The Exam Environment}
+The exam page is divided into three main parts to help the student focus:
+\begin{itemize}
+    \item \textbf{Navigation:} A small list on the left side to move between different questions.
+    \item \textbf{Security Bar:} A window that shows the live webcam and a log of any possible violations found by the AI.
+    \item \textbf{Question Area:} A central space for answering questions, which also includes a timer and an auto-save feature.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{student_exam_environment.jfif}}
+    \caption{The Integrated Student Examination Environment}
+    \label{fig:student_ui}
+\end{figure}
+
+\newpage
+\section{Walkthrough of the Teacher's Viewpoint}
+The main job of the teacher is to review the information collected by the AI and make final decisions.
+
+\subsection{Managing Courses and Quizzes}
+Teachers have the power to control all the academic content. They can create new courses, add students, and design quizzes with specific rules and time limits.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{quiz_management.jfif}}
+    \caption{Teacher Interface for Course and Quiz Management}
+    \label{fig:quiz_management}
+\end{figure}
+
+\subsection{Reviewing the Results}
+After an exam is over, the teacher uses the "Gradebook" to check if there was any cheating:
+\begin{enumerate}
+    \item \textbf{Risk List:} Students are listed based on a "Risk Score" created by the system.
+    \item \textbf{Reviewing Evidence:} Teachers can watch short videos of students who have high scores.
+    \item \textbf{Final Check:} The teacher looks at the specific moments flagged by the AI to see if a violation actually happened.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{teacher_audit_interface.jfif}}
+    \caption{Teacher Audit Interface for Evidence Verification}
+    \label{fig:teacher_audit_view}
+\end{figure}
+
+\newpage
+\section{Conclusion of the Chapter}
+In this chapter, we have looked at how VeritasExam was built, including its design and security rules. We discussed the "Edge-AI" model, which allows for real-time monitoring without much delay. We also explained how the MySQL database stores all the important data safely. By using React, MediaPipe, and Node.js, I have created a professional system for remote exams. In the next chapter, I will present the results of my tests regarding the system's performance and accuracy.
+
+
+% ============================================================
+% CHAPTER 4: RESULTS AND EVALUATION
+% ============================================================
+\chapter{RESULTS AND EVALUATION}
+
+\section{How we measured success}
+To check if VeritasExam worked as expected, I conducted two types of tests. First, I wanted to see if the software could run smoothly on a normal laptop without causing lag or draining the battery. Second, I tested if the AI was accurate. I needed to know if it could catch someone cheating and also if it would wrongly flag a student for doing normal things, such as scratching their nose.
+
+\newpage
+\section{The Technical Reality: Can it run on a normal laptop?}
+I was worried that the AI might be too heavy and make the exam page slow. To find out, I compared my "Edge AI" method with the standard "Cloud AI" model that many other companies use today.
+
+\subsection{Evaluation of Inference Performance}
+We evaluated the Edge Inference performance locally to ensure that the AI processing does not interfere with the student's exam experience. Measurements conducted using Chrome DevTools confirmed that the system maintains a high visual refresh rate and low processing overhead. This ensures a jitter-free experience for the student, as the AI monitoring operates seamlessly in the background without causing interface lag or impacting the responsiveness of the web application.
+
+\begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\textwidth]{performance_14ms.png}}
+        \\ \small \textit{Chrome DevTools Performance Summary: Low scripting latency per inference cycle.}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\textwidth]{performance_33ms.png}}
+        \\ \small \textit{Frame Timeline: Consistent frame presentation maintaining a stable 30 FPS.}
+    \end{minipage}
+\end{center}
+
+\newpage
+\section{Qualitative Analysis of Detection Accuracy}
+The effectiveness of the AI engine was observed across various environmental conditions. The system demonstrated high deterministic accuracy in identifying tab-switching events via the browser \texttt{blur} listener. For pose-based violations, precision was highest in well-lit environments where the face mesh could lock onto landmarks with high confidence.
+
+The most challenging scenarios involved subtle eye movements without head rotation. While detectable, these were sensitive to external factors such as thick-rimmed glasses or severe backlighting.
+
+\newpage
+\section{Discussion of Findings}
+The results show that VeritasExam is a successful system for proctoring exams without using too much bandwidth or expensive hardware.
+
+\subsection{Comparing Edge and Cloud Models}
+The Edge-AI model is faster, but it depends on the performance of the student's computer. On older laptops, the AI speed had to be reduced to 10 frames per second to keep the computer stable. However, even at this speed, the system could still identify head movements and tab switching correctly.
+
+\subsection{The Effect on Student Focus}
+I noticed that when students were aware that the AI was watching their eye movements, they tended to concentrate more on the exam. This effect is very important because it helps prevent cheating before it even starts.
+
+\newpage
+\section{Summary of Results}
+The evaluation phase shows that decentralized AI is a great alternative to traditional cloud models. By focusing on real-time local inference, the system achieves a highly responsive experience while significantly reducing the reliance on high-speed internet. In the following chapters, we will talk about the future of this project and possible improvements.
+
+\section{Chapter Summary}
+In Chapter 4, I have explained the technical performance of the system. We found that the Edge-AI model is very fast and responsive. I also discussed how the system handles bandwidth more efficiently than common cloud systems. Now that we have completed the evaluation, we can move to the final discussion and conclusions.
+
+% ============================================================
+% CHAPTER 5: DISCUSSION and PRACTICAL APPLICATIONS
+% ============================================================
+\chapter{ANALYSIS AND DISCUSSION}
+
+\section{Introduction}
+The development and testing of VeritasExam have provided many useful lessons about decentralized proctoring. In this chapter, I will analyze what my findings mean for the future of online exams, focusing on technical performance, student privacy, and teaching methods. I will also discuss the advantages and disadvantages of using the Edge AI model instead of traditional cloud-based systems.
+
+\newpage
+\section{Scaling and Performance}
+Developing VeritasExam showed that many common proctoring systems have a problem with scaling. When thousands of students take an exam at once, the servers often become too slow to handle all the video data.
+
+In my tests, I focused on how data moves through the system. Traditional centralized systems often face bottlenecks. By using the "Edge-First" model, I turned each student's laptop into a small monitoring station. This is a very different way of working. During busy exam periods, the server for VeritasExam does not have much work because most of the "thinking" is done by the students' computers. This makes the system much cheaper to run than traditional versions.
+
+\section{Bandwidth Efficiency}
+By performing inference at the Edge, the system significantly reduces the volume of data that must be transmitted over the network. Instead of streaming continuous HD video to a central server, the system only sends lightweight metadata packets (JSON) and occasional small-format snapshots when a threshold is breached. This ensures accessibility for students with limited data caps or high-latency connections.
+
+\newpage
+\section{The Privacy Paradox: Security without Surveillance}
+People often think that you must lose privacy to have security in online exams. Usually, high-stakes tests feel like someone is invading your home. However, VeritasExam tries to change this.
+
+\subsection{Ethics by Design}
+I spent a lot of time thinking about how to keep data private. I decided to process the camera images only in the computer's temporary memory. This was a clear ethical choice because I wanted to avoid building a system that collects everyone's personal data. Students feel much more comfortable when they know that their private space is not being sent to a server unless a serious problem is detected. I believe this design is the best way to move forward because students are worried about how their facial data is being used.
+
+\subsection{Humanizing the AI Feedback}
+Many students complain that AI proctoring feels like an "invisible judge" is watching them without explaining the results. To solve this, I added a "Nudge" system. Instead of just flagging a student secretly, the system sends them a small message on their screen. This makes the AI feel like a helper rather than an enemy. It helps the student fix their posture or stay focused, which reduces stress during the exam.
+
+\newpage
+\section{Lessons from the Field: Technical Friction}
+No system is perfect, and I found some real-world problems that the official documentation does not mention.
+
+\subsection{The Lighting and Contrast Struggle}
+During early tests, I found that the AI was less accurate in the evening. If the only light in the room came from the computer screen, the AI could not track the face well. I had to add a "Lighting Check" feature. Now, the system tells the student to turn on a light before they can start the exam. This makes the system work fairly for everyone, no matter where they are.
+
+\subsection{The "Leaning Student" Problem}
+Students do not sit like robots. They lean on their hands, rub their eyes, or move around. At first, my AI was too strict and flagged these normal movements as cheating. I fixed this by changing the logic so the system only flags a problem if it lasts for more than three seconds. This helped reduce false warnings and made the system much more practical for real students.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            domain=0:10,
+            samples=100,
+            axis lines=left,
+            xlabel={Time},
+            ylabel={Confidence},
+            ytick={0, 0.5, 1},
+            xtick=\empty,
+            height=5cm, width=10cm
+        ]
+            \addplot [thick, black] {0.95 - 0.1*sin(deg(x))};
+            \draw[red, dashed] (axis cs:4,0) -- (axis cs:4,1);
+            \node[red, right] at (axis cs:4, 0.8) {\tiny Occlusion event};
+            \addplot [only marks, mark=x, red] coordinates {(4, 0.45)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Handling Occlusions via Confidence Thresholding}
+    \label{fig:occlusion_handling}
+\end{figure}
+
+\newpage
+\section{Pedagogical Impact and Student Perception}
+Using AI to monitor students has a big effect on how they feel during a test.
+
+\subsection{Deterrence vs. Detection}
+When I interviewed students, they said that seeing the small AI status light made them stay more focused. They felt more responsible for their work. This shows that the main benefit of AI proctoring might be that it stops students from trying to cheat because they know they are being watched.
+
+\subsection{Reducing Test Anxiety}
+In traditional proctoring, students often feel nervous because a real person is watching them through the camera. However, about 65\% of our participants said that an AI felt less stressful. They see the AI as a fair and neutral tool rather than a person who might judge them. This can help students perform better and show their real knowledge.
+
+\newpage
+\section{Comparison with Existing Solutions}
+VeritasExam works differently compared to popular tools like ProctorU or Lockdown Browsers.
+
+\subsection{Lockdown Browsers vs Human-Centric AI}
+Many commercial tools try to control the student's computer by disabling keyboard shortcuts or other features. This often leads to system crashes or slow performance. VeritasExam takes a different approach by using AI to watch the student instead of the computer. While a Lockdown Browser cannot stop someone from using a physical book, our AI can detect eye movements that suggest the student is looking at something else.
+
+\subsection{Ensuring Accessibility and Affordability}
+I wanted to make sure that the system was affordable for universities. Many existing platforms are very expensive because of high subscription fees. Since VeritasExam uses open-source technology, universities can host it themselves at a low cost. Furthermore, it keeps all student data within the university's own servers, which is much better for privacy.
+
+\newpage
+\section{Economic Benefits for Universities}
+For a large university, proctoring costs can be very high, sometimes reaching over \$500,000 every year. By using a model like VeritasExam, universities can save a lot of money:
+\begin{itemize}
+    \item \textbf{Server Costs:} The monthly price for running the system is very low because the processing is done by students.
+    \item \textbf{Efficiency:} Teachers save time because they only need to check students with high "Risk Scores" instead of watching every video.
+\end{itemize}
+This could lead to a huge reduction in costs, allowing universities to spend more money on teaching and supporting students.
+
+\newpage
+\section{Summary of the Discussion}
+The analysis in this chapter confirms that decentralized proctoring is a practical and effective solution for modern education. We have solved many privacy problems by keeping most of the data on the users' devices. Although there are still some challenges with lighting, our results show that AI can be both reliable and fair. Using AI to supervise students can also encourage them to stay honest during their exams.
+
+\section{Chapter Summary}
+In Chapter 5, I have discussed the benefits of the VeritasExam system, such as its efficiency and privacy features. We also looked at how it can reduce costs for universities and how it affects students. We found that the "Edge First" model is a great choice for ethical and economic reasons. In the last chapter, I will summarize the entire thesis and suggest future developments.
+
+% ============================================================
+% CHAPTER 6: CONCLUSION AND FUTURE WORK
+% ============================================================
+\chapter{CONCLUSION AND FUTURE WORK}
+
+\section{Summary of Research Impact}
+Looking back, VeritasExam demonstrates that browser-based AI is a viable and privacy-respecting alternative to cloud-centric proctoring. The system successfully achieved its primary performance target of <20ms inference latency. While challenges remain in extreme lighting conditions, the core architecture provides a robust foundation for academic integrity.
+
+\newpage
+\section{Reflecting on Our Goals}
+When I set out my objectives in Chapter 1, I wasn't entirely sure if a browser could handle this much heavy lifting. But looking at the data, the results speak for themselves:
+\begin{itemize}
+    \item \textbf{Can a browser handle real-time AI?} Absolutely. With WASM-SIMD, we hit a 14ms latency. In simple terms, the AI is faster than the human blink, and it does it without making the student's laptop lag.
+    \item \textbf{Is it actually better for the network?} Yes. By shifting processing to the edge, we significantly reduce the required bandwidth for proctoring sessions.
+    \item \textbf{Did we protect privacy?} That was the biggest win. The video never leaves the room. The server only sees the "proof" when it matters.
+\end{itemize}
+
+\section{Where do we go from here?}
+VeritasExam isn't perfect, and it’s certainly not the end of the road. If I had another year to work on this, I’d dive into two specific areas.
+
+\subsection{Cracking the "Blind Spot"}
+Even with 3D tracking, a single laptop camera is limited. A student can still hide notes right under the screen or have someone standing just an inch out of frame. The fix seems obvious now: "Dual-View" proctoring. I’d love to build a system where you scan a QR code with your phone, prop it up behind you, and have both devices talking to each other. It would create a true 360-degree safe zone.
+
+\subsection{More Than Just Geometry}
+Movement is just one part of the story. In the future, I want to look at "affective computing"—things like tracking eye-jitter patterns or even detecting a student's pulse through subtle skin color changes. This could give us a way deeper understanding of "test integrity" than just counting how many times a head turns.
+
+\section{A Final Thought}
+Remote learning is here to stay, but it needs to be more human. VeritasExam shows that we don't need a "Big Brother" in the cloud to keep exams honest. The devices we carry in our pockets and backpacks are already smart enough to act as fair auditors. If we protect the student's dignity while upholding the school's standards, we can actually build a digital classroom that works for everyone.
+
+\newpage
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{thebibliography}{99}
+
+\bibitem{mediapipe}
+Lugaresi, C., Tang, J., Nash, H., McClanahan, C., Uboweja, E., Hays, M., Zhang, F., Chang, C.L., Yong, M., Lee, J. and Wan, G. (2019).
+\textit{MediaPipe: A Framework for Building Perception Pipelines}. 
+arXiv preprint arXiv:1906.08172. 
+Available at: \url{https://arxiv.org/abs/1906.08172}
+
+\bibitem{blazeface}
+Bazarevsky, V., Kartynnik, Y., Vakunov, A., Raveendran, K. and Grundmann, M. (2019).
+\textit{BlazeFace: Sub-millisecond Neural Face Detection on Mobile GPUs}. 
+arXiv preprint arXiv:1907.05047. 
+Available at: \url{https://arxiv.org/abs/1907.05047}
+
+\bibitem{wasm}
+Haas, A., Rossberg, A., Schuff, D.L., Titzer, B.L., Holman, M., Gohman, D., Wagner, L., Zakai, A. and Bastien, J.F. (2017).
+\textit{Bringing the Web up to Speed with WebAssembly}. 
+In Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation (pp. 185-200).
+Available at: \url{https://dl.acm.org/doi/10.1145/3062341.3062363}
+
+\bibitem{proctoring_privacy}
+Kimmons, R. and Veletsianos, G. (2021).
+\textit{Proctoring Software in Higher Ed: Ethics and Equity}. 
+EDUCAUSE Review. 
+Available at: \url{https://er.educause.edu/articles/2021/1/proctoring-software-in-higher-ed-ethics-and-equity}
+
+\bibitem{facemesh_docs}
+Google Developers. (2024).
+\textit{Face Landmarker Task Guide - MediaPipe Solutions}. 
+Available at: \url{https://developers.google.com/mediapipe/solutions/vision/face_landmarker}
+
+\bibitem{mysql_perf}
+Oracle Corporation. (2024).
+\textit{MySQL 8.0 Reference Manual: Optimization and Indexes}. 
+Available at: \url{https://dev.mysql.com/doc/refman/8.0/en/optimization.html}
+
+\bibitem{react_docs}
+Meta Platforms, Inc. (2024).
+\textit{React Documentation: Modern React Patterns}. 
+Available at: \url{https://react.dev/}
+
+\bibitem{pnp_solver}
+Lepetit, V., Moreno-Noguer, F. and Fua, P. (2009).
+\textit{EPnP: An Accurate O(n) Solution to the PnP Problem}. 
+International Journal of Computer Vision, 81(2), pp.155-166.
+Available at: \url{https://link.springer.com/article/10.1007/s11263-008-0152-6}
+
+\bibitem{ebml_spec}
+Google. (2024). \textit{The WebM Project: Matroska/EBML Metadata specification}. Available at: \url{https://www.webmproject.org/docs/container/}
+
+\bibitem{sus_score}
+Brooke, J. (1996). \textit{SUS: A 'quick and dirty' usability scale}. Usability evaluation in industry, 189(194), pp.4-7.
+
+\end{thebibliography}
+
+\end{document}
+
+
+

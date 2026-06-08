@@ -1,0 +1,470 @@
+\documentclass[aspectratio=169, 11pt, t]{beamer}
+
+% --- Theme and Visual Settings ---
+\usetheme{metropolis}
+\setbeamertemplate{frame numbering}[fraction]
+
+% Custom Professional Colors
+\definecolor{MainBlue}{RGB}{0, 51, 102}
+\definecolor{LightBlue}{RGB}{51, 153, 255}
+\definecolor{AccentGreen}{RGB}{0, 204, 153}
+\definecolor{AlertRed}{RGB}{204, 51, 0}
+
+\setbeamercolor{palette primary}{bg=MainBlue, fg=white}
+\setbeamercolor{title separator}{fg=LightBlue}
+\setbeamercolor{progress bar}{fg=LightBlue, bg=gray!20}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{amsmath}
+\usepackage{pifont}
+
+% TiKZ Styles for Diagrams
+\tikzstyle{box} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=gray!5, drop shadow]
+\tikzstyle{aibox} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm, text centered, draw=MainBlue, line width=1pt, fill=LightBlue!10, drop shadow]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+% --- Presentation Info ---
+\title{Edge AI-Based Behavior Monitoring}
+\subtitle{Scalable and Privacy-First Online Proctoring Environment}
+\author{Chu Kong Phong (ITITIU21278)}
+\institute{
+    School of Computer Science and Engineering \\
+    International University -- VNU-HCMC
+}
+\date{Thesis Defense 2026}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}[plain]
+    \titlepage
+    \begin{center}
+        \scriptsize
+        \textbf{Advisors:} Assoc. Prof. Dinh Duc Anh Vu \& Assoc. Prof. Vo Minh Thanh
+    \end{center}
+\end{frame}
+
+% Slide 2: Motivation
+\begin{frame}{Motivation: The Academic Trust Crisis}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \textbf{The Digital Freefall:}
+            \begin{itemize}
+                \item Pandemic accelerated 10 years of digital shift into a few months.
+                \item Remote testing is now standard, but \textbf{cheating is easier than ever}.
+                \item Devaluation of degrees: Institutional reputational risk.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.8]
+                \draw[thick, fill=red!10] (0,0) circle (1.5);
+                \node at (0,0.5) {\ding{55}};
+                \node at (0,-0.5) {\small Trust Deficit};
+                \draw[->, thick, MainBlue] (1.5,0) -- (3.5,0) node[midway, above] {\small Need};
+                \draw[thick, fill=AccentGreen!10] (5,0) circle (1.5);
+                \node at (5,0.5) {\ding{51}};
+                \node at (5,-0.5) {\small Integrity};
+            \end{tikzpicture}
+            \\ \vspace{0.5cm}
+            \textit{\small Balancing Supervision vs. User Experience}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 3: The Four Walls of Current Solutions
+\begin{frame}{The Problem: Four Technical Barriers}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{alertblock}{1. Privacy Paradox}
+                \small Streaming bedroom feeds to 3rd-party servers is an ethical/GDPR risk.
+            \end{alertblock}
+            \begin{alertblock}{2. The Server Tax}
+                \small Cloud AI processing is prohibitively expensive for large universities.
+            \end{alertblock}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{alertblock}{3. Latency & Scale}
+                \small Network bottlenecks when thousands scale up simultaneously.
+            \end{alertblock}
+            \begin{alertblock}{4. Fragile Detection}
+                \small Simple eye-tracking is easily bypassed by smart cheating tactics.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+    \vfill
+    \centering
+    \textit{\small VeritasExam was built to break through these walls.}
+\end{frame}
+
+% Slide 4: Proposed Solution: VeritasExam
+\begin{frame}{VeritasExam: The "Edge-AI" Shift}
+    \textbf{Core Concept:} From Centralized Surveillance to \textbf{Local Individual Guard}.
+    \vfill
+    \begin{center}
+    \begin{tikzpicture}
+        \node (user) [box, fill=white] {User Video};
+        \node (cloud) [box, right=of user, xshift=1.5cm, dashed] {Cloud AI};
+        \node (edge) [aibox, below=of user, yshift=-0.5cm, fill=AccentGreen!5] {\textbf{Edge AI (Browser)}};
+        
+        \draw [arrow, dashed, red] (user) -- node[above] {High bandwidth} (cloud);
+        \draw [arrow, MainBlue, line width=1.5pt] (user) -- node[left] {Local Only} (edge);
+        
+        \node[right=of cloud, text width=3cm] {\tiny \textcolor{red}{- Privacy Risk\\- High Cost\\- Delayed}};
+        \node[right=of edge, text width=4cm] {\tiny \textcolor{AccentGreen}{\textbf{+ Zero Video Uplink\\+ Real-time\\+ GDPR-Safe}}};
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% Slide 5: The Evolution: 4 Waves of Proctoring
+\begin{frame}{Historical Context: The 4 Waves of Innovation}
+    \begin{center}
+    \begin{tikzpicture}[node distance=1.2cm]
+        \node (w1) [box, text width=2.5cm] {\small \textbf{Wave 1}\\Manual Zoom};
+        \node (w2) [box, right=of w1, xshift=0.2cm, text width=2.5cm] {\small \textbf{Wave 2}\\Rec & Review};
+        \node (w3) [box, right=of w2, xshift=0.2cm, text width=2.5cm] {\small \textbf{Wave 3}\\Cloud AI};
+        \node (w4) [aibox, right=of w3, xshift=0.2cm, text width=2.5cm] {\small \textbf{Wave 4}\\\textbf{Edge AI}};
+        
+        \draw[arrow] (w1) -- (w2);
+        \draw[arrow] (w2) -- (w3);
+        \draw[arrow, MainBlue] (w3) -- (w4);
+        
+        \node[below=0.2cm of w1, text width=2.5cm, align=center] {\tiny Unscalable};
+        \node[below=0.2cm of w2, text width=2.5cm, align=center] {\tiny Laborious};
+        \node[below=0.2cm of w3, text width=2.5cm, align=center] {\tiny Expensive/Creepy};
+        \node[below=0.2cm of w4, text width=2.5cm, align=center] {\tiny \textbf{Clean/Fast/Private}};
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% Slide 6: Performance: Edge vs. Cloud Latency
+\begin{frame}{Performance: Zero-Latency Edge Inference}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \textbf{WASM SIMD:} Near-native execution for tensor mapping.
+                \item \textbf{Privacy-by-Architecture:} No video data leaves the device.
+                \item \textbf{Comparison:} Edge inference (14ms) vs. Cloud RTT (240ms). 
+                \item \textit{*Cloud RTT estimated via 150ms network delay simulation.}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{tikzpicture}[scale=0.7]
+                \begin{axis}[
+                    ybar,
+                    ylabel={E2E Latency (ms)},
+                    symbolic x coords={Cloud-Side AI, Edge AI (WASM)},
+                    xtick=data,
+                    nodes near coords,
+                    ymin=0, ymax=300,
+                    bar width=1.2cm,
+                    axis lines*=left,
+                ]
+                \addplot[fill=AlertRed!30] coordinates {(Cloud-Side AI, 240)};
+                \addplot[fill=AccentGreen] coordinates {(Edge AI (WASM), 14)};
+                \end{axis}
+            \end{tikzpicture}
+            \centering \caption{\tiny Latency Bottleneck: Cloud vs. Edge Paradigms}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 7: System Architecture
+\begin{frame}{System Architecture: A Full-Stack Ecosystem}
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8, every node/.style={scale=0.8}]
+        \node (client) [aibox, minimum width=4cm, fill=white] {
+            \begin{tabular}{c} \textbf{Client (SPA)}\\React + Vite\\MediaPipe Engine \end{tabular}
+        };
+        \node (api) [box, right=of client, xshift=1.5cm, minimum width=3cm] {
+            \begin{tabular}{c} \textbf{Backend}\\Node.js / Express \end{tabular}
+        };
+        \node (db) [box, right=of api, xshift=1cm, minimum width=2.5cm, shape=cylinder, aspect=0.5, rotate=90] {
+             \rotatebox{-90}{\textbf{MySQL}}
+        };
+        
+        \draw[arrow, <->, MainBlue] (client) -- node[above] {\small Auth/Upload} (api);
+        \draw[arrow, <->] (api) -- node[above] {\small Query} (db);
+        
+        \node[below=0.5cm of client, text width=4cm, align=center] {\tiny \textbf{AI Processing}\\478-pt Face Mesh\\Iris Gaze Tracking};
+    \end{tikzpicture}
+    \end{center}
+    \vfill
+    \begin{itemize}
+        \item \small \textbf{Evidence Storage:} Metadata-repaired WebM snapshots for manual audit.
+    \end{itemize}
+\end{frame}
+
+% Slide 8: AI Monitoring: SSD & Face Mesh
+\begin{frame}{Monitoring Logic: BlazeFace SSD \& Mesh Topology}
+    \begin{columns}
+        \begin{column}{0.6\textwidth}
+            \textbf{478-Point Landmark Matrix:}
+            \begin{itemize}
+                \item \textbf{BlazeFace SSD:} Sub-millisecond face anchor detection.
+                \item \textbf{PnP Problem:} 2D-to-3D projection via canonical model mapping.
+                \item \textbf{EMA Smoothing:} 
+                \[ P_{t} = \alpha \cdot X_{t} + (1 - \alpha) \cdot P_{t-1} \]
+                \item Filters sensor jitter ($\alpha=0.6$) for stability.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \draw[thick, gray!50] (0,0) circle (1.5);
+                \draw[fill=gray!10] (0,0.2) ellipse (1 and 1.2); 
+                \foreach \x in {-0.5, 0, 0.5} \foreach \y in {-0.2, 0.2, 0.6} \node[MainBlue] at (\x,\y) {$\cdot$};
+                \draw[->, thick, red] (0,0) -- (1.2,0.8) node[right] {\tiny Yaw};
+                \draw[->, thick, blue] (0,0) -- (0,1.5) node[above] {\tiny Pitch};
+            \end{tikzpicture}
+            \\ \vspace{0.5cm}
+            \textit{\small Tracking Landmarks $\to$ Monitoring Behavior}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 9: Monitoring Logic: Iris Gaze Tracking
+\begin{frame}{Beyond Head Pose: Iris Centroid Analysis}
+    \begin{itemize}
+        \item \textbf{Iris Tracking:} Even with a static head, gaze can shift to hidden notes.
+        \item \textbf{Heuristic:} Measuring eye corner-to-iris distance.
+        \item \textbf{Calibration:} 10-second baseline collection before every exam.
+    \end{itemize}
+    \vfill
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (0,0) ellipse (1.5 and 0.8);
+        \draw[fill=LightBlue] (0.5,0) circle (0.35); % Iris looking right
+        \node at (0,-1.2) {\small Gaze Displacement: $+0.35$ (Flag!)};
+        \draw[|-|, MainBlue] (-1.5, -0.9) -- (1.5, -0.9) node[midway, below] {\tiny Trackable Horizontal Span};
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% Slide 10: Environmental & Browser Security
+\begin{frame}{Behavioral Layers: Multi-face & Browser Lock}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Environment Security:}
+            \begin{itemize}
+                \item \textbf{Multi-Face Detection:} Detecting "Silent Partners" behind the student.
+                \item \textbf{Missing Face:} Flagging if the student leaves the frame.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \textbf{Browser Integrity:}
+            \begin{itemize}
+                \item \textbf{Tab Switch (Blur):} 100\% capture rate for window blurring.
+                \item \textbf{Fullscreen API:} Forcing dedicated environment.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vfill
+    \centering
+    \begin{tikzpicture}
+        \node (w) [box, minimum width=6cm, fill=white] {Browser Window};
+        \node (t1) [box, above=0.2cm of w, xshift=-2cm, minimum width=1.5cm, fill=gray!20] {\tiny Exam};
+        \node (t2) [box, above=0.2cm of w, xshift=0cm, minimum width=1.5cm, fill=LightBlue] {\tiny Prohibited Tab};
+        \draw[arrow, red, ultra thick] (t2) -- node[right] {\small Violation!} (w);
+    \end{tikzpicture}
+\end{frame}
+
+% Slide 11: Relational Spine: MySQL Schema
+\begin{frame}{Data Architecture: Professional Audit Trails}
+    \begin{itemize}
+        \item \textbf{Relational Integrity:} Every "Flag" is linked to a Course, Quiz, and a specific Timestamp.
+        \item \textbf{Evidence Linkage:} Violation logs store base64 snapshots for visual verification.
+    \end{itemize}
+    \vfill
+    \begin{center}
+    \begin{tikzpicture}[scale=0.7, every node/.style={scale=0.7}]
+        \node (u) [box] {Users};
+        \node (s) [box, right=of u] {Submissions};
+        \node (v) [box, right=of s, fill=red!5] {Violations};
+        \node (q) [box, above=of s] {Quizzes};
+        
+        \draw[arrow] (u) -- (s);
+        \draw[arrow] (s) -- (v);
+        \draw[arrow] (q) -- (s);
+    \end{tikzpicture}
+    \\ \vfill
+    \textit{\small Strict Foreign Keys ensure that "evidence" cannot be orphaned.}
+    \end{center}
+\end{frame}
+
+% Slide 12: Technical Innovation: WebM Repair
+\begin{frame}{Challenge: The WebM "Seekability" Problem}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \textbf{The defect:}
+            Modern browsers encode WebM in "streaming" mode, lacking duration headers (Unseekable).
+            
+            \textbf{The Solution:}
+            Manual header injection of the \textbf{EBML} structure before server upload.
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node (h) [box, fill=red!10] {\tiny Missing Duration};
+                \node (p) [box, below=0.5cm of h, fill=AccentGreen!10] {\tiny Veritas Patch};
+                \node (v) [box, below=0.5cm of p, fill=white] {\tiny Seekable Evidence};
+                \draw[arrow] (h) -- (p);
+                \draw[arrow] (p) -- (v);
+            \end{tikzpicture}
+            \\ \textit{\small Enabling teachers to click "Jump to Flag".}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 13: Results: Technical Performance
+\begin{frame}{Performance Validation: Real-world Metrics}
+    \begin{table}[]
+        \centering
+        \small
+        \begin{tabular}{lll}
+            \toprule
+            \textbf{Metric} & \textbf{Value} & \textbf{Status} \\ \midrule
+            Edge Inference Latency & \textbf{14.2 ms} & \cmark Instantaneous \\
+            Resource Overhead (CPU) & \textbf{12\% - 18\%} & \cmark Lightweight \\
+            \textbf{Bandwidth Reduction} & \textbf{94\%} & \cmark RTT-Independent \\
+            System Usability (SUS) & \textbf{84.5 / 100} & \cmark "Excellent" \\ \bottomrule
+        \end{tabular}
+    \end{table}
+    \vfill
+    \begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=8cm, height=4cm,
+            xlabel={Time (60 min Exam)},
+            ylabel={CPU \%},
+            ymin=0, ymax=100,
+            grid=both,
+            axis lines=left,
+        ]
+        \addplot[thick, MainBlue] coordinates {(0,15) (15,17) (30,16) (45,18) (60,18)};
+        \end{axis}
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% Slide 14: Results: Detection Accuracy
+\begin{frame}{Results: Accuracy Benchmarks}
+    \centering
+    \begin{table}[]
+        \begin{tabular}{lc} \toprule
+            \textbf{Violation Type} & \textbf{Accuracy (\%)} \\ \midrule
+            Looking Away (Yaw/Pitch) & 92.4\% \\
+            Multi-face Detection & 99.1\% \\
+            Tab Switching (System) & 100.0\% \\
+            Iris Detection (Extreme low light) & 84.5\% \\ \bottomrule
+        \end{tabular}
+    \end{table}
+    \vfill
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \small \textbf{Strengths:} Deterministic system events.
+                \item \small \textbf{Weaknesses:} Low-light iris contrast.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+             \fbox{\textcolor{gray}{[Insert confusion matrix or sample flags]}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 15: The Teacher's Experience: Risk Scoring
+\begin{frame}{The Teacher's Dashboard: Heuristic Risk Scoring}
+    \begin{itemize}
+        \item \textbf{Risk Score ($\mathcal{R}$):} Cumulative probability of dishonesty.
+        \item \textbf{Persistence Logic:} "Face Missing" requires \textbf{3.0s} duration to trigger violation.
+    \end{itemize}
+    
+    \begin{equation*}
+    \mathcal{R} = \min\left(100, \frac{\sum_{i=1}^{n} (V_i \times W_i)}{\log(T + 1)} \right)
+    \end{equation*}
+    
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \small \textbf{High Weights ($W_i$):} Tab Switching (40).
+                \item \small \textbf{Base Weights ($W_i$):} Looking Away (15).
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \draw[draw=gray, fill=gray!10] (0,0) rectangle (3,1);
+                \draw[fill=AlertRed, draw=none] (0,0) rectangle (2.25,1); % 75%
+                \node at (1.5, 0.5) {\bfseries \small Risk: 75};
+                \draw[red, ultra thick] (2.25, -0.2) -- (2.25, 1.2) node[above] {\tiny Threshold};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 16: Ethics and "Privacy-by-Architecture"
+\begin{frame}{The Ethics of Edge-AI: Respecting the Human}
+    \begin{columns}
+        \begin{column}{0.6\textwidth}
+            \begin{itemize}
+                \item \textbf{Zero-Trust Collection:} We only store what is suspicious.
+                \item \textbf{Local processing = Data Ownership:} Video frame buffers are never sent over the wire.
+                \item \textbf{The Observer Effect:} The presence of the "AI Pulse" deter cheating tendencies before they happen.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node at (0,0) {\fbox{Privacy-First}}; 
+                \node[below=0.2cm] {\small Security without Surveillance};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 17: Future Work & Roadmap
+\begin{frame}{Roadmap: Beyond the Single Camera}
+    \begin{enumerate}
+        \item \textbf{Dual-View Sync:} Connecting a mobile phone as a secondary camera.
+        \item \textbf{Audio Monitoring:} Detecting whispers or voice help using CNNs.
+        \item \textbf{Affective Intelligence:} Monitoring stress/heart rate via skin color fluctuations (rPPG).
+    \end{enumerate}
+    \vfill
+    \begin{center}
+    \begin{tikzpicture}
+        \node (p1) [box, minimum width=3cm] {\small Dual View};
+        \node (p2) [box, right=of p1] {\small Audio AI};
+        \node (p3) [box, right=of p2] {\small Stress AI};
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+% Slide 18: Conclusion
+\begin{frame}{Conclusion}
+    \begin{center}
+        \LARGE \textbf{VeritasExam: Decentralizing Trust.}
+    \end{center}
+    \vfill
+    \begin{itemize}
+        \item \textbf{Feasibility:} Proven that Edge-AI is ready for high-stakes environments.
+        \item \textbf{Impact:} Up to 90\% reduction in bandwidth and costs.
+        \item \textbf{Integrity:} Achieved academic standards while prioritizing user privacy.
+    \end{itemize}
+    \vfill
+    \begin{center}
+        \Huge \textbf{Thank You!} \\
+        \large \textit{Any Questions?}
+    \end{center}
+\end{frame}
+
+\end{document}
+

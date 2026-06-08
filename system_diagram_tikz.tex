@@ -1,0 +1,86 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{fontawesome5}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+
+% Color Definitions
+\definecolor{iuBlue}{RGB}{28, 61, 122}
+\definecolor{iuLightBlue}{RGB}{0, 150, 214}
+\definecolor{techGreen}{RGB}{34, 197, 94}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    auto,
+    block/.style={
+        rectangle, 
+        draw=iuBlue, 
+        fill=white, 
+        line width=1.2pt,
+        text width=4.5cm, 
+        align=center, 
+        rounded corners=10pt,
+        minimum height=3cm,
+        font=\sffamily\small
+    },
+    arrow/.style={
+        -{Stealth[scale=1.2]},
+        iuBlue,
+        line width=1.5pt
+    }
+]
+
+    % --- 1. Client Side ---
+    \node [block] (client) {
+        {\color{iuLightBlue}\fontsize{45}{45}\selectfont \faLaptop}\\[15pt]
+        {\bfseries\Large STUDENT CLIENT}\\[8pt]
+        (React Frontend)
+    };
+    
+    % Internal Local AI Box (Thấp xuống một chút)
+    \node [draw=techGreen, fill=techGreen!5, dashed, rounded corners, inner sep=10pt, below=0.2cm of client.center, anchor=north, text width=3.5cm, align=center] (localai) {
+        {\color{techGreen}\faMicrochip} \bfseries EDGE AI\\[3pt]
+        \scriptsize (MediaPipe / WASM)
+    };
+
+    % --- 2. Server Side (Cách xa client 7cm) ---
+    \node [block, right=7cm of client] (server) {
+        {\color{iuLightBlue}\fontsize{45}{45}\selectfont \faServer}\\[15pt]
+        {\bfseries\Large BACKEND SERVER}\\[8pt]
+        (Node.js API)
+    };
+
+    % --- 3. Database Side (Nằm dưới Server) ---
+    \node [block, below=4cm of server] (db) {
+        {\color{iuLightBlue}\fontsize{45}{45}\selectfont \faDatabase}\\[15pt]
+        {\bfseries\Large DATABASE}\\[8pt]
+        (MySQL Persistence)
+    };
+
+    % --- Connections (Vẽ các đường nối) ---
+    
+    % Client to Server (Đường đi)
+    \draw [arrow] ($(client.east) + (0,0.6)$) -- ($(server.west) + (0,0.6)$) 
+        node[midway, above, font=\sffamily\bfseries\small] {REST API (Metadata Only)};
+    
+    % Client to Server (Đường về)
+    \draw [arrow] ($(server.west) + (0,-0.6)$) -- ($(client.east) + (0,-0.6)$)
+        node[midway, below, font=\sffamily\bfseries\small] {Exam Config / Auth};
+
+    % Server to DB
+    \draw [arrow] ($(server.south) + (0.5,0)$) -- ($(db.north) + (0.5,0)$)
+        node[midway, right, font=\sffamily\bfseries\small] {SQL Queries};
+        
+    \draw [arrow] ($(db.north) + (-0.5,0)$) -- ($(server.south) + (-0.5,0)$)
+        node[midway, left, font=\sffamily\bfseries\small] {Recordset};
+
+    % --- Title & Labels ---
+    \node[anchor=south west, iuBlue, font=\sffamily\bfseries\Huge] at ($(client.north west) + (0,1.5)$) {VeritasExam System Architecture};
+    \node[anchor=north west, gray, font=\sffamily\Large] at ($(client.north west) + (0,1.5)$) {A Local-First Edge AI Paradigm};
+
+\end{tikzpicture}
+
+\end{document}

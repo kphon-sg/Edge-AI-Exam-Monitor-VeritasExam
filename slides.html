@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeritasExam - Thesis Defense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            /* IU Official Palette */
+            --iu-blue: #1C3D7A;
+            --iu-light-blue: #0096D6;
+            --bg-white: #FFFFFF;
+            --bg-accent: #F1F5F9;
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --accent-green: #10B981;
+            --accent-red: #EF4444;
+            --shadow: 0 10px 25px -5px rgba(28, 61, 122, 0.1), 0 8px 10px -6px rgba(28, 61, 122, 0.1);
+        }
+
+        * { margin:0; padding:0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #CBD5E1;
+            color: var(--text-dark);
+        }
+
+        .presentation-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background: var(--bg-white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            padding: 50px 80px 70px 80px; /* Adjusted padding */
+        }
+
+        /* Branding Elements */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 8px;
+            background: linear-gradient(to right, var(--iu-blue), var(--iu-light-blue));
+            z-index: 10;
+        }
+
+        .header-logo {
+            position: absolute;
+            top: 25px; right: 40px;
+            display: flex; align-items: center; gap: 12px;
+            z-index: 10;
+        }
+
+        .header-logo img { height: 40px; }
+        .header-logo .brand-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--iu-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            display: flex; justify-content: space-between;
+            align-items: center;
+            padding: 0 80px;
+            background: var(--bg-white);
+            border-top: 1px solid #E2E8F0;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--iu-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 100;
+        }
+
+        /* Typography */
+        h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--iu-blue); line-height: 1.1; }
+        h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--iu-blue); font-size: 32px; margin-bottom: 25px; border-left: 6px solid var(--iu-light-blue); padding-left: 20px; }
+        h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--iu-light-blue); font-size: 22px; margin-bottom: 12px; }
+        p { line-height: 1.5; font-size: 17px; color: var(--text-muted); }
+
+        /* Title Slide Layout */
+        .title-slide { justify-content: center; align-items: center; text-align: center; padding-bottom: 100px; }
+        .title-slide .iu-shield { width: 120px; margin-bottom: 30px; }
+        .title-slide h1 { font-size: 56px; margin-bottom: 15px; }
+        .title-slide .subtitle { font-size: 22px; color: var(--iu-light-blue); font-weight: 500; max-width: 900px; margin-bottom: 50px; }
+        .title-slide .presenter-info { font-size: 18px; font-weight: 600; color: var(--text-dark); background: var(--bg-accent); padding: 15px 35px; border-radius: 12px; }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex-grow: 1; min-height: 0; }
+        .visual-container { position: relative; width: 100%; height: 100%; min-height: 350px; background: var(--bg-accent); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #E2E8F0; }
+        .visual-container img { width: 100%; height: 100%; object-fit: cover; }
+        .visual-overlay-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(28, 61, 122, 0.9); color: white; padding: 10px; font-size: 13px; font-weight: 600; text-align: center; }
+
+        /* Content Blocks */
+        ul.bullet-points { list-style: none; }
+        ul.bullet-points li { position: relative; padding-left: 35px; margin-bottom: 15px; font-size: 18px; font-weight: 500; color: var(--text-dark); }
+        ul.bullet-points li::before { content: '\f058'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; color: var(--iu-light-blue); font-size: 20px; top: 2px; }
+        ul.bullet-points li strong { color: var(--iu-blue); }
+
+        /* Accuracy Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 30px; }
+        .stat-card { background: var(--bg-accent); padding: 25px 15px; border-radius: 16px; text-align: center; border-bottom: 4px solid var(--iu-light-blue); }
+        .stat-card .value { font-size: 36px; font-weight: 800; color: var(--iu-blue); margin-bottom: 5px; }
+        .stat-card .label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
+        /* 6DoF Pose Grid */
+        .pose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; flex-grow: 1; min-height: 0; }
+        .pose-card { background: var(--bg-accent); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #CBD5E1; }
+        .pose-card .img-box { flex-grow: 1; min-height: 120px; background: #000; overflow: hidden; position: relative; }
+        .pose-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .pose-card:hover img { transform: scale(1.05); }
+        .pose-card .label { padding: 10px; text-align: center; font-weight: 700; font-size: 14px; color: var(--iu-blue); border-top: 2px solid var(--iu-light-blue); background: white; }
+
+        /* Section Breaks */
+        .section-slide { background: var(--iu-blue); color: white; justify-content: center; align-items: center; text-align: center; }
+        .section-slide h1 { color: white; border-bottom: 8px solid var(--iu-light-blue); padding-bottom: 20px; margin-bottom: 20px; font-size: 72px; }
+        .section-slide p { color: rgba(255, 255, 255, 0.8); font-size: 24px; font-weight: 500; }
+
+        @media print {
+            body { background: none; }
+            .presentation-container { gap: 0; padding: 0; }
+            .slide { box-shadow: none; border: 1px solid #000; page-break-after: always; }
+            #print-btn { display: none; }
+        }
+
+        #print-btn { position: fixed; top: 20px; right: 20px; z-index: 100; background: var(--iu-blue); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<button id="print-btn" onclick="window.print()">Export PDF</button>
+
+<div class="presentation-container">
+
+    <!-- Slide 1: Title -->
+    <div class="slide title-slide">
+        <img src="input_file_15.png" alt="IU Shield" class="iu-shield" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/2/29/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Qu%E1%BB%91c_t%E1%BA%BF%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Qu%E1%BB%91c_gia_Th%C3%A0nh_ph%E1%BB%91_H%E1%BB%93_Ch%C3%AD_Minh.png'">
+        <h1>VeritasExam</h1>
+        <div class="subtitle">Edge AI-Based Behavior Monitoring for Scalable & Private Online Proctoring: A Local-First Paradigm</div>
+        <div class="presenter-info">
+            STUDENT: CHU KONG PHONG (ITITIU21278)<br>
+            ADVISOR: DR. NGUYEN VAN A
+        </div>
+        <div class="footer">
+            <span>SLIDE 01 / 13</span>
+            <span>CAPSTONE PROJECT DEFENSE</span>
+            <span>AY 2023 - 2024</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide">
+        <div class="header-logo">
+            <img src="input_file_15.png" alt="Logo" onerror="this.style.display='none'">
+            <span class="brand-text">VERITAS EXAM</span>
+        </div>
+        <h2>The Trust Crisis</h2>
+        <div class="grid-2">
+            <div class="content-col">
+                <ul class="bullet-points">
+                    <li><strong>Privacy Risks:</strong> Traditional systems record and stream raw video to servers, creating massive data liability.</li>
+                    <li><strong>Resource Exhaustion:</strong> Thousands of concurrent live-streams crash institutional bandwidth.</li>
+                    <li><strong>Infrastructure Cost:</strong> Cloud-based AI (GPUs) is too expensive for most educational institutions.</li>
+                    <li><strong>Latency:</strong> Delayed detection results prevent immediate cheating intervention.</li>
+                </ul>
+            </div>
+            <div class="visual-container" style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: #F8FAFC; border: 2px dashed var(--iu-blue);">
+                <div style="display: flex; gap: 40px; margin-bottom: 30px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-user-shield" style="font-size: 80px; color: var(--iu-blue); margin-bottom: 20px;"></i>
+                        <div style="font-weight: 800; color: var(--iu-blue);">PRIVACY</div>
+                    </div>
+                    <div style="font-size: 40px; padding-top: 20px; color: #CBD5E1;">VS</div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-eye" style="font-size: 80px; color: var(--iu-light-blue); margin-bottom: 20px;"></i>
+                        <div style="font-weight: 800; color: var(--iu-light-blue);">SURVEILLANCE</div>
+                    </div>
+                </div>
+                <div class="visual-overlay-label">The Centralized Trust Dilemma</div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 02 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>1. INTRODUCTION</span>
+        </div>
+    </div>
+
+    <!-- Slide 3: The Solution: Edge AI -->
+    <div class="slide section-slide">
+        <h1>THE SOLUTION</h1>
+        <p>Decentralized AI Architecture</p>
+        <div class="footer">
+            <span style="color:white">SLIDE 03 / 13</span>
+            <span style="color:white">CHU KONG PHONG – ITITIU21278</span>
+            <span style="color:white">2. PROPOSED PARADIGM</span>
+        </div>
+    </div>
+
+    <!-- Slide 4: Decentralized Architecture -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Decentralized Architecture</h2>
+        <div class="grid-2">
+            <div class="visual-container">
+                <img src="input_file_13.png" alt="AI Running Locally">
+                <div class="visual-overlay-label">Local Edge AI Calibration Pipeline</div>
+            </div>
+            <div class="content-col">
+                <h3>Edge AI Paradigm</h3>
+                <p style="margin-bottom: 20px;">We shift the heavy AI workload from the "Cloud" to the <strong>"Edge"</strong> (the student's own device).</p>
+                <div style="background: var(--bg-accent); padding: 25px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid var(--accent-green);">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <i class="fas fa-microchip" style="font-size: 32px; color: var(--iu-blue);"></i>
+                        <div>
+                            <div style="font-weight: 800; font-size: 14px;">HYBRID ARCHITECTURE</div>
+                            <div style="font-size: 13px; color: var(--text-muted);">React (Frontend) + MediaPipe (Edge AI) + MySQL (Secure Logs)</div>
+                        </div>
+                    </div>
+                </div>
+                <ul class="bullet-points">
+                    <li><strong>No Video Upload:</strong> Raw video never leaves the hardware.</li>
+                    <li><strong>Metadata Only:</strong> Only violation logs (text) are sent to the server.</li>
+                    <li><strong>Zero Cloud Cost:</strong> Scalability is "free" as it uses student hardware.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 04 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>2. PROPOSED PARADIGM</span>
+        </div>
+    </div>
+
+    <!-- Slide 5: Core Tech: WASM & MediaPipe -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Core Technologies</h2>
+        <div class="grid-2">
+            <div class="content-col">
+                <h3>WebAssembly (WASM)</h3>
+                <p style="margin-bottom: 20px;">Allows C++/Rust compiled code to run inside browsers at <strong>near-native performance</strong> (~14ms latency).</p>
+                
+                <h3>MediaPipe Framework</h3>
+                <p style="margin-bottom: 20px;">Advanced Machine Learning pipelines optimized for <strong>Edge devices</strong>, enabling high-fidelity Face Mesh and Iris tracking without GPUs.</p>
+
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <span style="background: #E0E7FF; color: #4338CA; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 14px;">React 18</span>
+                    <span style="background: #ECFDF5; color: #059669; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 14px;">MediaPipe</span>
+                    <span style="background: #FEF2F2; color: #DC2626; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 14px;">TypeScript</span>
+                </div>
+            </div>
+            <div class="visual-container">
+                <img src="input_file_10.png" alt="Real-time Detection">
+                <div class="visual-overlay-label">MediaPipe Face Mesh running at 60FPS</div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 05 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>3. TECHNOLOGY STACK</span>
+        </div>
+    </div>
+
+    <!-- Slide 6: Visual Evidence (6DoF) -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Behavioral Detection (6DoF)</h2>
+        <p style="margin-bottom: 20px;">Real-time Head Pose Orientation tracking using Yaw, Pitch, and Roll angles to detect "Looking Away" behaviors.</p>
+        <div class="pose-grid">
+            <div class="pose-card">
+                <div class="img-box"><img src="looking left.jfif" alt="Looking Left" onerror="this.src='input_file_14.png'"></div>
+                <div class="label">LOOKING LEFT (YAW)</div>
+            </div>
+            <div class="pose-card">
+                <div class="img-box"><img src="looking right.jfif" alt="Looking Right" onerror="this.src='input_file_16.png'"></div>
+                <div class="label">LOOKING RIGHT (YAW)</div>
+            </div>
+            <div class="pose-card">
+                <div class="img-box"><img src="looking up.jfif" alt="Looking Up" onerror="this.src='input_file_18.png'"></div>
+                <div class="label">LOOKING UP (PITCH)</div>
+            </div>
+            <div class="pose-card">
+                <div class="img-box"><img src="looking down.jfif" alt="Looking Down" onerror="this.src='input_file_19.png'"></div>
+                <div class="label">LOOKING DOWN (PITCH)</div>
+            </div>
+            <div class="pose-card">
+                <div class="img-box"><img src="input_file_17.png" alt="Looking Center"></div>
+                <div class="label">GAZE TRACKING</div>
+            </div>
+            <div class="pose-card" style="background: var(--iu-blue); color: white; display: flex; justify-content: center; align-items: center; padding: 20px; text-align: center;">
+                <div style="font-weight: 800; font-size: 18px;">IRIS & MULTI-FACE<br>DETECTION ACTIVE</div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 06 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>4. AI METHODOLOGY</span>
+        </div>
+    </div>
+
+    <!-- Slide 11: AI Logic & Environment Security -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>AI Logic & Environment Security</h2>
+        <div class="grid-2">
+            <div class="content-col">
+                <h3 style="font-size: 22px; color: var(--iu-light-blue); margin-bottom: 10px;">Advanced Computer Vision</h3>
+                <ul class="bullet-points" style="margin-bottom: 15px;">
+                    <li><strong>Iris Tracking:</strong> Fine-grained landmarking to track gaze shifts away from screen boundaries.</li>
+                    <li><strong>Multi-face Detection:</strong> Continuous array scanning to alert if secondary actors enter the frame.</li>
+                </ul>
+                <h3 style="font-size: 22px; color: var(--iu-light-blue); margin-bottom: 10px;">Browser Integrity</h3>
+                <ul class="bullet-points">
+                    <li><strong>Tab-Blur Detection:</strong> Instantly logs OS-level tab switching.</li>
+                    <li><strong>Fullscreen Enforcement:</strong> Prevents sandbox escape.</li>
+                    <li><strong>DevTools Locking:</strong> Disables unauthorized code inspection.</li>
+                </ul>
+            </div>
+            <div class="visual-container">
+                <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--bg-accent);">
+                    <i class="fa-solid fa-expand" style="font-size: 100px; color: var(--iu-blue); margin-bottom: 30px;"></i>
+                    <h3 style="margin-bottom: 5px;">Security Sandbox</h3>
+                    <p style="text-align: center; padding: 0 40px;">Isolating the exam environment <br>through browser-level constraints.</p>
+                </div>
+                <div class="visual-overlay-label">Environment Integrity Architecture</div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 07 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>4. AI METHODOLOGY</span>
+        </div>
+    </div>
+
+    <!-- Slide 7: App Functionality: Student Flow -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Student Experience</h2>
+        <div class="grid-2">
+            <div class="visual-container">
+                <img src="input_file_9.png" alt="Student Dashboard">
+                <div class="visual-overlay-label">Student Dashboard & Course Selection</div>
+            </div>
+            <div class="content-col">
+                <ul class="bullet-points">
+                    <li><strong>Hardware Check:</strong> Automated verification of lighting, camera, and AI readiness.</li>
+                    <li><strong>Proctored Environment:</strong> Locked-down browser with AI background monitoring.</li>
+                    <li><strong>Privacy Feedback:</strong> Clear indicators that "AI is monitoring locally."</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 08 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>5. SYSTEM IMPLEMENTATION</span>
+        </div>
+    </div>
+
+    <!-- Slide 8: App Functionality: Teacher flow -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Administrator Insight</h2>
+        <div class="grid-2">
+            <div class="content-col">
+                <ul class="bullet-points">
+                    <li><strong>Quiz Management:</strong> Easy setup of time-limited assessments.</li>
+                    <li><strong>Heuristic Review:</strong> AI flags violations with confidence scores.</li>
+                    <li><strong>Audit Trail:</strong> Access metadata-based "evidence" instantly.</li>
+                </ul>
+            </div>
+            <div class="visual-container">
+                <img src="input_file_8.png" alt="Creator Interface">
+                <div class="visual-overlay-label">Teacher Quiz Creation Portal</div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 09 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>5. SYSTEM IMPLEMENTATION</span>
+        </div>
+    </div>
+
+    <!-- Slide 9: Audit and Review -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Intelligent Evidence Audit</h2>
+        <div class="grid-2">
+            <div class="visual-container">
+                <img src="input_file_11.png" alt="Audit Review">
+                <div class="visual-overlay-label">Violation Review Interface</div>
+            </div>
+            <div class="visual-container">
+                <img src="input_file_12.png" alt="Analysis">
+                <div class="visual-overlay-label">AI Heuristic Summary & Logs</div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 10 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>5. SYSTEM IMPLEMENTATION</span>
+        </div>
+    </div>
+
+    <!-- Slide 10: Performance Statistics -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Experimental Results</h2>
+        <p>Verified on entry-level hardware (Core i3, 8GB RAM).</p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="value">~14ms</div>
+                <div class="label">Inference Latency</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">15%</div>
+                <div class="label">Avg CPU Usage</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">92%</div>
+                <div class="label">Bandwidth Saved</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">$0</div>
+                <div class="label">Cloud AI Cost</div>
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top: 40px; height: 180px;">
+             <div class="stat-card" style="grid-column: span 2; display: flex; align-items: center; justify-content: space-around;">
+                <div>
+                    <div class="value" style="font-size: 32px;">92.4%</div>
+                    <div class="label">Gaze Accuracy</div>
+                </div>
+                <div>
+                    <div class="value" style="font-size: 32px;">100%</div>
+                    <div class="label">Tab-Blur Capture</div>
+                </div>
+             </div>
+             <p style="padding: 20px;">Performance achieved through <strong>SIMD instructions</strong> and <strong>Web Workers</strong>, keeping the main UI thread free at 60FPS.</p>
+        </div>
+        <div class="footer">
+            <span>SLIDE 11 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>6. EVALUATION</span>
+        </div>
+    </div>
+
+    <!-- Slide 11: Conclusion -->
+    <div class="slide">
+        <div class="header-logo"><span class="brand-text">VERITAS EXAM</span></div>
+        <h2>Conclusion</h2>
+        <div class="grid-2">
+            <div class="content-col">
+                <ul class="bullet-points">
+                    <li><strong>Scalability:</strong> Edge AI proves proctoring can be unlimited and cost-free at scale.</li>
+                    <li><strong>Privacy:</strong> We have set a new standard where "Surveillance" is replaced by "Local Integrity Validation".</li>
+                    <li><strong>UX:</strong> Zero-installation requirement lowers barriers for students.</li>
+                </ul>
+            </div>
+            <div class="content-col" style="background: var(--bg-accent); padding: 40px; border-radius: 20px;">
+                <h3>Future Extensions</h3>
+                <ul class="bullet-points">
+                    <li>360-degree dual-camera mobile sync.</li>
+                    <li>Local-first Audio anomaly detection.</li>
+                    <li>Graph-based collaboration detection.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer">
+            <span>SLIDE 12 / 13</span>
+            <span>CHU KONG PHONG – ITITIU21278</span>
+            <span>7. CONCLUSION</span>
+        </div>
+    </div>
+
+    <!-- Slide 12: Q&A -->
+    <div class="slide title-slide" style="background: var(--iu-blue); color: white;">
+        <h1 style="color: white; font-size: 80px;">THANK YOU</h1>
+        <p style="color: var(--iu-light-blue); font-size: 28px; font-weight: 700; margin-top: 20px; letter-spacing: 4px;">Q&A SESSION</p>
+        <div class="footer"><span style="color: white; opacity: 0.5;">SLIDE 13 / 13</span><span style="color: white; opacity: 0.5;">VERITASEXAM BY CHU KONG PHONG</span><span style="color: white; opacity: 0.5;">THE END</span></div>
+    </div>
+
+</div>
+
+</body>
+</html>
